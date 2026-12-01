@@ -1,0 +1,722 @@
+{
+ "start": "2026-12-01T05:42:42.178Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-01T05:44:45.768Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 22,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-01T05:47:29.151Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 14,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-01T05:50:00.962Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 12,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "url": null,
+  "root": "dist",
+  "kind": "service",
+  "category": "software a medida",
+  "primary": "Contanos tu proyecto",
+  "rounds": 3,
+  "start": "2026-12-01T05:42:42.178Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "e79ad2ee7635e9ea:29ebecb3",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "e79ad2ee7635e9ea",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "cut-text",
+    "where": "div.wrap > div.cinta > div.cinta__track > span:nth-of-type(2) \"Sistemas de gestión\"",
+    "msg": "cut 121px at the left by the overflow of main#top > section.hero.hero--split > div.wrap > div.cinta",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.wrap > div.cinta > div.cinta__track > span:nth-of-type(2) \"Sistemas de gestión\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.wrap > div.cinta > div.cinta__track > span:nth-of-type(7) \"Automatizaciones\"",
+    "msg": "cut 138px at the right by the overflow of main#top > section.hero.hero--split > div.wrap > div.cinta",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.wrap > div.cinta > div.cinta__track > span:nth-of-type(7) \"Automatizaciones\""
+    ]
+   },
+   {
+    "check": "pinned",
+    "where": "section#servicios > div.wrap.sv__grid \"Lo que hacemos para tu negocio Tres serv\"",
+    "msg": "held on screen for 2 screens of scroll (position: sticky) while the page moves on",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "pinned"
+    ],
+    "wheres": [
+     "section#servicios > div.wrap.sv__grid \"Lo que hacemos para tu negocio Tres serv\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#servicios \"Lo que hacemos para tu negocio\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#servicios \"Lo que hacemos para tu negocio\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#servicios / section#proceso",
+    "msg": "639px between these sections, +87% against the median 341px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#servicios / section#proceso"
+    ]
+   },
+   {
+    "check": "empty-area",
+    "where": "section#servicios \"Lo que hacemos para tu negocio\"",
+    "msg": "76% of the section is empty: 1888px above its first content, 6% beside content that covers under half the container, in its 2700px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "empty-area"
+    ],
+    "wheres": [
+     "section#servicios \"Lo que hacemos para tu negocio\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.sv__text:nth-of-type(1) > ol.sv__list > li.sv__item:nth-of-type(1) > button.sv__name \":01 Webs y landings\"",
+    "msg": "Tab stop 11, button \":01 Webs y landings\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.sv__text:nth-of-type(1) > ol.sv__list > li.sv__item:nth-of-type(1) > button.sv__name \":01 Webs y landings\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#servicios \"Lo que hacemos para tu negocioTres servi\"",
+    "msg": "the section is 2700px tall (3 screens), 900px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height",
+     "screen-height"
+    ],
+    "wheres": [
+     "section#servicios \"Lo que hacemos para tu negocioTres servi\"",
+     "#servicios section.section.sv \"Lo que hacemos para tu negocioTr\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#servicios \"Lo que hacemos para tu negocioTres servi\"",
+    "msg": "the content fills 14.4% of the section's height (391 of 2700px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#servicios \"Lo que hacemos para tu negocioTres servi\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main#top > section.hero.hero--split > div.wrap > div.cinta \"Webs y landingsSistemas de gestiónAutoma\"",
+    "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+    "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--split > div.wrap > div.cinta \"Webs y landingsSistemas de gestiónAutoma\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "main#top > section.hero.hero--split > div.wrap > div.cinta \"Webs y landingsSistemas de gestiónAutoma\"",
+    "msg": "a clipped carousel: 2 items cut at rest (SR-7)",
+    "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--split > div.wrap > div.cinta \"Webs y landingsSistemas de gestiónAutoma\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.win__body > div.flujo > div:nth-of-type(1) > small \"12:04\"",
+    "msg": "cut 6px at the top by the overflow of ol.sv__list > li.sv__item:nth-of-type(3) > div.sv__win.win > div.win__body (and 1 more like it: \"Llega un pedido por la w\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.win__body > div.flujo > div:nth-of-type(1) > small \"12:04\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.win__body > div.flujo > div.fin > small \"12:05\"",
+    "msg": "cut 6px at the bottom by the overflow of ol.sv__list > li.sv__item:nth-of-type(3) > div.sv__win.win > div.win__body",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.win__body > div.flujo > div.fin > small \"12:05\""
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#servicios section.section.sv \"Lo que hacemos para tu negocioTr\"",
+    "msg": "its content fills 14% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#servicios section.section.sv \"Lo que hacemos para tu negocioTr\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#proceso \"Cada proyecto, en 4 pasos :1 Nos contás \"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#proceso > div.wrap.mo-pc__grid \"Cada proyecto, en 4 pasos :1 Nos contás \"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#proceso \"Cada proyecto, en 4 pasos\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.grid.fill > article.tile.tile--portrait:nth-of-type(2) > div:nth-of-type(2) > h3.t-card \"Mia, diseño y desarrollo\"",
+    "msg": "\"Mia, diseño y desarrollo\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Contanos tu proyecto\"",
+    "msg": "\"Contanos tu proyecto\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#servicios",
+    "msg": "139px between these sections, -59% against the median 341px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "hole",
+    "where": "main#top > section.hero.hero--split \"Software a medida para negocios de San J\"",
+    "msg": "an empty hole 728x286px inside the section (32% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Contanos tu proyecto\"",
+    "msg": "\"Contanos tu proyecto\" goes to #contacto, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.hero-text.grid > div.hero__text.span-5 > div.btn-row > a.btn.btn--primary \"Contanos tu proyecto\"",
+    "msg": "\"Contanos tu proyecto\" goes to #contacto, in the footer",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"contanos tu proyecto\"",
+    "msg": "\"contanos tu proyecto\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \":1 Nos contás qué necesitásUna charla en\"",
+    "msg": "4 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \":2 Te pasamos una propuestaPor e\", \":3 Lo construimos por etapasAl f\", \":4 Lo publicamos y te acompañamo\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.sv__text > ol.sv__list > li.sv__item:nth-of-type(1) > button.sv__name \":01 Webs y landings\"",
+    "msg": "a 219x28px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "figure.mo-pc__visual > div.paso > div.win__body.doc > p.ok:nth-of-type(4) \"Etapa 3: recordatorios automáticos\"",
+    "msg": "cut 13px at the bottom by the overflow of li.mo-pc__step:nth-of-type(2) > figure.mo-pc__visual > div.paso > div.win__body.doc (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#servicios / section#proceso",
+    "msg": "141px between these sections, -31% against the median 203px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#proceso / section#proyectos",
+    "msg": "294px between these sections, +45% against the median 203px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.wrap.sv__grid > div.sv__text > ol.sv__list > li.sv__item:nth-of-type(3) \":03 Automatizaciones Lo que hoy copiás a\"",
+    "msg": "its last line holds only \"12:05\"",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "collide",
+    "where": "div.span-6.start-7 > a.pcard.pcard--grande > div.pcard__body > h3.pcard__titulo \"Sitio de : Studio\"",
+    "msg": "the words \"Sitio de : Studio\" run out of their section into the next one (section#nosotros): the section is shorter than what it holds",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "collide",
+    "where": "div.grid.fill > article.tile.tile--portrait:nth-of-type(1) > div:nth-of-type(2) > h3.t-card \"Alejo, diseño y desarrollo\"",
+    "msg": "the words \"Alejo, diseño y desarrollo\" run out of their section into the next one (footer#contacto): the section is shorter than what it holds",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 118,
+   "layout": 4
+  }
+ },
+ "open": [
+  {
+   "check": "cut-text",
+   "where": "div.wrap > div.cinta > div.cinta__track > span:nth-of-type(2) \"Sistemas de gestión\"",
+   "msg": "cut 121px at the left by the overflow of main#top > section.hero.hero--split > div.wrap > div.cinta",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.wrap > div.cinta > div.cinta__track > span:nth-of-type(2) \"Sistemas de gestión\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.wrap > div.cinta > div.cinta__track > span:nth-of-type(7) \"Automatizaciones\"",
+   "msg": "cut 138px at the right by the overflow of main#top > section.hero.hero--split > div.wrap > div.cinta",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.wrap > div.cinta > div.cinta__track > span:nth-of-type(7) \"Automatizaciones\""
+   ]
+  },
+  {
+   "check": "pinned",
+   "where": "section#servicios > div.wrap.sv__grid \"Lo que hacemos para tu negocio Tres serv\"",
+   "msg": "held on screen for 2 screens of scroll (position: sticky) while the page moves on",
+   "fix": "let the section scroll with the page",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "pinned"
+   ],
+   "wheres": [
+    "section#servicios > div.wrap.sv__grid \"Lo que hacemos para tu negocio Tres serv\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#servicios \"Lo que hacemos para tu negocio\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#servicios \"Lo que hacemos para tu negocio\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#servicios / section#proceso",
+   "msg": "639px between these sections, +87% against the median 341px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#servicios / section#proceso"
+   ]
+  },
+  {
+   "check": "empty-area",
+   "where": "section#servicios \"Lo que hacemos para tu negocio\"",
+   "msg": "76% of the section is empty: 1888px above its first content, 6% beside content that covers under half the container, in its 2700px of rows (WARN over 35%, FAIL over 50%)",
+   "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "empty-area"
+   ],
+   "wheres": [
+    "section#servicios \"Lo que hacemos para tu negocio\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.sv__text:nth-of-type(1) > ol.sv__list > li.sv__item:nth-of-type(1) > button.sv__name \":01 Webs y landings\"",
+   "msg": "Tab stop 11, button \":01 Webs y landings\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.sv__text:nth-of-type(1) > ol.sv__list > li.sv__item:nth-of-type(1) > button.sv__name \":01 Webs y landings\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#servicios \"Lo que hacemos para tu negocioTres servi\"",
+   "msg": "the section is 2700px tall (3 screens), 900px over two screens (1800px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height",
+    "screen-height"
+   ],
+   "wheres": [
+    "section#servicios \"Lo que hacemos para tu negocioTres servi\"",
+    "#servicios section.section.sv \"Lo que hacemos para tu negocioTr\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#servicios \"Lo que hacemos para tu negocioTres servi\"",
+   "msg": "the content fills 14.4% of the section's height (391 of 2700px): 55% or more (40% WARN) (SR-3)",
+   "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#servicios \"Lo que hacemos para tu negocioTres servi\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.win__body > div.flujo > div:nth-of-type(1) > small \"12:04\"",
+   "msg": "cut 6px at the top by the overflow of ol.sv__list > li.sv__item:nth-of-type(3) > div.sv__win.win > div.win__body (and 1 more like it: \"Llega un pedido por la w\")",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.win__body > div.flujo > div:nth-of-type(1) > small \"12:04\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.win__body > div.flujo > div.fin > small \"12:05\"",
+   "msg": "cut 6px at the bottom by the overflow of ol.sv__list > li.sv__item:nth-of-type(3) > div.sv__win.win > div.win__body",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.win__body > div.flujo > div.fin > small \"12:05\""
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#servicios section.section.sv \"Lo que hacemos para tu negocioTr\"",
+   "msg": "its content fills 14% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#servicios section.section.sv \"Lo que hacemos para tu negocioTr\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "one-section",
+   "where": "main#top > section.hero.hero--split > div.wrap > div.cinta \"Webs y landingsSistemas de gestiónAutoma\"",
+   "msg": "a band: a box 89% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)",
+   "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--split > div.wrap > div.cinta \"Webs y landingsSistemas de gestiónAutoma\""
+   ],
+   "reason": "La cinta es la sección 'cinta de servicios' que pidió el cliente, acoplada al pie del hero dentro de la .wrap y no como una franja de borde a borde."
+  },
+  {
+   "check": "row-lines",
+   "where": "main#top > section.hero.hero--split > div.wrap > div.cinta \"Webs y landingsSistemas de gestiónAutoma\"",
+   "msg": "a clipped carousel: 2 items cut at rest (SR-7)",
+   "fix": "show every item inside the container, or stack them: no sideways scroller, no half-cut carousel",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--split > div.wrap > div.cinta \"Webs y landingsSistemas de gestiónAutoma\""
+   ],
+   "reason": "Es la misma cinta en movimiento que pidió el cliente; corre dentro de los márgenes de la .wrap y tiene pausa."
+  }
+ ],
+ "warnCount": 19,
+ "at": "2026-12-01T05:50:00.963Z",
+ "openTold": true
+}

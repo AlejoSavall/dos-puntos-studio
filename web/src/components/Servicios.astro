@@ -1,0 +1,131 @@
+---
+// Servicios con scroll fijo: en escritorio la sección mide 3 pantallas, el contenido queda fijo
+// y cada tercio de scroll activa un servicio (el nombre se enciende y la ventana cambia).
+// En celular, tablet o con "reducir movimiento": cada servicio con su ventana debajo, sin fijar nada.
+---
+<section class="section sv" id="servicios" aria-labelledby="servicios-h" data-sv>
+    <div class="wrap sv__grid">
+      <div class="sv__text">
+        <div class="section-head">
+          <h2 id="servicios-h">Lo que hacemos para tu negocio</h2>
+          <p>Tres servicios, todos hechos a medida de cómo trabajás hoy.</p>
+        </div>
+        <ol class="sv__list">
+          <li class="sv__item" data-sv-item>
+            <button class="sv__name" type="button" data-sv-go="0"><span class="mono sv__num">:01</span>Webs y landings</button>
+            <p class="sv__desc">Tu sitio con tus textos y tus fotos, rápido en el celular y fácil de encontrar en Google.</p>
+            <div class="sv__win win" role="img" aria-label="Una ventana de navegador con una landing: titular, texto y un botón en lima">
+              <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>tunegocio.com.ar</span></div>
+              <div class="win__body" aria-hidden="true">
+                <div class="tw:flex tw:items-center tw:justify-between"><div class="sk" style="width: 96px; height: 14px"></div><div class="tw:flex tw:gap-3"><div class="sk" style="width: 48px; height: 10px"></div><div class="sk" style="width: 48px; height: 10px"></div><div class="sk" style="width: 48px; height: 10px"></div></div></div>
+                <div class="sk" style="margin-top: 32px; height: 30px; width: 78%"></div>
+                <div class="sk" style="height: 30px; width: 56%"></div>
+                <div class="sk" style="height: 12px; width: 70%; margin-top: 12px"></div>
+                <div class="sk" style="height: 12px; width: 62%"></div>
+                <div class="sk sk--lima" style="height: 40px; width: 160px; margin-top: 16px"></div>
+                <div class="tw:grid tw:grid-cols-3 tw:gap-3 sv__cards"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+              </div>
+            </div>
+          </li>
+          <li class="sv__item" data-sv-item>
+            <button class="sv__name" type="button" data-sv-go="1"><span class="mono sv__num">:02</span>Sistemas de gestión</button>
+            <p class="sv__desc">Turnos, stock, ventas o clientes en un sistema armado alrededor de tu forma de trabajar.</p>
+            <div class="sv__win win" role="img" aria-label="Un sistema de turnos: una tabla con horarios, clientes y su estado">
+              <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>turnos · hoy</span></div>
+              <div class="win__body" aria-hidden="true">
+                <table class="tabla">
+                  <thead><tr><th>Hora</th><th>Cliente</th><th>Servicio</th><th>Estado</th></tr></thead>
+                  <tbody>
+                    <tr><td>09:00</td><td>Lucía G.</td><td>Consulta</td><td><span class="chip chip--ok">confirmado</span></td></tr>
+                    <tr><td>09:45</td><td>Martín R.</td><td>Control</td><td><span class="chip chip--ok">confirmado</span></td></tr>
+                    <tr><td>10:30</td><td>Sofía P.</td><td>Consulta</td><td><span class="chip">pendiente</span></td></tr>
+                    <tr><td>11:15</td><td>Diego A.</td><td>Primera vez</td><td><span class="chip chip--ok">confirmado</span></td></tr>
+                    <tr><td>12:00</td><td>libre</td><td>—</td><td><span class="chip">disponible</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </li>
+          <li class="sv__item" data-sv-item>
+            <button class="sv__name" type="button" data-sv-go="2"><span class="mono sv__num">:03</span>Automatizaciones</button>
+            <p class="sv__desc">Lo que hoy copiás a mano de una planilla a otra, que pase solo y sin errores de tipeo.</p>
+            <div class="sv__win win" role="img" aria-label="Un flujo automático: llega un pedido, se carga en la planilla y se avisa al cliente">
+              <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>flujo · pedidos</span></div>
+              <div class="win__body" aria-hidden="true" style="justify-content: center">
+                <div class="flujo">
+                  <div>Llega un pedido por la web <small>12:04</small></div>
+                  <div>Se carga en la planilla de ventas <small>12:04</small></div>
+                  <div>Se descuenta del stock <small>12:04</small></div>
+                  <div class="fin">Se le avisa al cliente por mail <small>12:05</small></div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <div class="sv__progress" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="sv__frame" aria-live="polite"></div>
+    </div>
+</section>
+
+<script>
+  const sec = document.querySelector<HTMLElement>('[data-sv]');
+  if (sec) {
+    const items = [...sec.querySelectorAll<HTMLElement>('[data-sv-item]')];
+    const wins = items.map((it) => it.querySelector<HTMLElement>('.sv__win')!);
+    const frame = sec.querySelector<HTMLElement>('.sv__frame')!;
+    const bar = sec.querySelector<HTMLElement>('.sv__progress i')!;
+    const mq = matchMedia('(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+    let current = -1;
+    let ticking = false;
+
+    const show = (i: number) => {
+      if (i === current) return;
+      current = i;
+      items.forEach((it, n) => it.classList.toggle('is-on', n === i));
+      wins.forEach((w, n) => {
+        w.classList.toggle('is-on', n === i);
+        w.classList.toggle('is-past', n < i);
+      });
+    };
+
+    const update = () => {
+      ticking = false;
+      const total = sec.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total));
+      bar.style.transform = `scaleX(${p})`;
+      show(Math.min(items.length - 1, Math.floor(p * items.length)));
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+    const setLive = (on: boolean) => {
+      sec.classList.toggle('is-live', on);
+      if (on) {
+        wins.forEach((w) => frame.append(w));
+        current = -1;
+        update();
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('resize', onScroll);
+      } else {
+        removeEventListener('scroll', onScroll);
+        removeEventListener('resize', onScroll);
+        wins.forEach((w, n) => { items[n].append(w); w.classList.remove('is-on', 'is-past'); });
+        items.forEach((it) => it.classList.remove('is-on'));
+        current = -1;
+      }
+    };
+
+    // Tocar un servicio lleva el scroll a su tercio de la sección
+    sec.querySelectorAll<HTMLButtonElement>('[data-sv-go]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!sec.classList.contains('is-live')) return;
+        const i = Number(b.dataset.svGo);
+        const total = sec.offsetHeight - innerHeight;
+        scrollTo({ top: sec.offsetTop + total * ((i + 0.5) / items.length), behavior: 'smooth' });
+      });
+    });
+
+    setLive(mq.matches);
+    mq.addEventListener('change', (e) => setLive(e.matches));
+  }
+</script>

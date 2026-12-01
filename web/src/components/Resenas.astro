@@ -1,0 +1,39 @@
+---
+// Reseñas: se muestran solas cuando hay al menos un archivo en src/content/resenas (sin "_" adelante).
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+const resenas = (await getCollection('resenas', ({ data }) => !data.borrador))
+  .sort((a, b) => b.data.fecha.getTime() - a.data.fecha.getTime())
+  .slice(0, 3);
+const conTexto = await Promise.all(resenas.map(async (r) => ({ r, Contenido: (await render(r)).Content })));
+---
+{conTexto.length > 0 && (
+  <section class="section" id="resenas" aria-labelledby="resenas-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label mono muted">: reseñas</p>
+        <h2 id="resenas-h">Lo que dicen nuestros clientes</h2>
+      </div>
+      <div class="resenas" data-cantidad={conTexto.length}>
+        {conTexto.map(({ r, Contenido }) => (
+          <figure class="resena">
+            <span class="resena__comillas mono" aria-hidden="true">“</span>
+            <blockquote class="resena__texto"><Contenido /></blockquote>
+            <figcaption class="resena__quien">
+              {r.data.foto
+                ? <Image src={r.data.foto} alt="" width={48} height={48} class="resena__foto" />
+                : <span class="resena__inicial mono" aria-hidden="true">{r.data.nombre.charAt(0)}</span>}
+              <span>
+                <span class="resena__nombre">{r.data.nombre}</span>
+                <span class="resena__negocio">
+                  {r.data.negocio}
+                  {r.data.proyecto && <> · <a class="link" href={`/proyectos/${r.data.proyecto}`}>ver el proyecto</a></>}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

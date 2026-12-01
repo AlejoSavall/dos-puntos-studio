@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import ProyectoCard from '../../components/ProyectoCard.astro';
+import Contacto from '../../components/Contacto.astro';
+
+const proyectos = (await getCollection('proyectos', ({ data }) => !data.borrador))
+  .sort((a, b) => b.data.anio - a.data.anio || Number(b.data.destacado) - Number(a.data.destacado));
+const tipos = [...new Set(proyectos.map((p) => p.data.tipo))];
+---
+<Layout title=": Studio: proyectos de software a medida en San Juan" description="Los proyectos de : Studio: webs, sistemas de gestión y automatizaciones que hicimos para negocios, con lo que construimos en cada uno.">
+  <Nav actual="proyectos" />
+  <main id="top">
+    <section class="section catalogo" aria-labelledby="catalogo-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="t-label mono muted">: proyectos</p>
+          <h1 id="catalogo-h" class="catalogo__h1">Proyectos que ya hicimos</h1>
+          <p>Webs, sistemas y automatizaciones. Tocá uno para ver qué problema tenía el negocio y qué construimos.</p>
+        </div>
+        {tipos.length > 1 && (
+          <div class="filtros" role="group" aria-label="Filtrar por tipo">
+            <button type="button" class="filtro" aria-pressed="true" data-filtro="todos">Todos <span class="mono">{proyectos.length}</span></button>
+            {tipos.map((t) => (
+              <button type="button" class="filtro" aria-pressed="false" data-filtro={t}>{t} <span class="mono">{proyectos.filter((p) => p.data.tipo === t).length}</span></button>
+            ))}
+          </div>
+        )}
+        <div class="catalogo__grid" data-catalogo>
+          {proyectos.map((p) => <ProyectoCard proyecto={p} />)}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Contacto />
+</Layout>
+
+<script>
+  const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+  const tarjetas = [...document.querySelectorAll<HTMLElement>('[data-catalogo] .pcard')];
+  botones.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filtro;
+    botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    tarjetas.forEach((t) => { t.hidden = f !== 'todos' && t.dataset.tipo !== f; });
+  }));
+</script>

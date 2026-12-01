@@ -1,0 +1,34 @@
+---
+// people-row para dos: el texto en 4 columnas y un retrato de 4 columnas por persona.
+// Cuando tengan fotos: reemplazar cada .persona por <img src="/alejo.jpg" alt="Alejo"> en 4:5.
+const personas = [
+  { nombre: 'Alejo', handle: 'alejo' },
+  { nombre: 'Mia', handle: 'mia' },
+];
+---
+<section class="section" id="nosotros" aria-labelledby="nosotros-h">
+  <div class="wrap">
+    <div class="grid fill">
+      <div class="span-4 nosotros__texto">
+        <div class="section-head">
+          <p class="t-label mono muted">: nosotros</p>
+          <h2 id="nosotros-h">Somos dos: Alejo y Mia</h2>
+        </div>
+        <div class="stack-4">
+          <p class="t-lead">Estudiamos la Licenciatura en Ciencias de la Computación en la FCEFyN.</p>
+          <p class="t-lead">Los dos diseñamos y programamos, así que cualquiera de los dos te puede contestar sobre tu proyecto, en cualquier etapa.</p>
+        </div>
+      </div>
+      {personas.map((p, i) => (
+        <article class={`tile tile--portrait span-4 ${i === 0 ? 'start-5' : 'start-9'}`}>
+          <div class="persona" role="img" aria-label={`Avatar de ${p.nombre}`}>
+            <span class="logo" aria-hidden="true"><span class="c">:</span>{p.handle}<span class="c caret">_</span></span>
+          </div>
+          <div>
+            <h3 class="t-card">{p.nombre}, diseño y desarrollo</h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

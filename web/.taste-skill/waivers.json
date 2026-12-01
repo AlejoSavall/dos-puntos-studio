@@ -1,0 +1,5 @@
+[
+  {"check": "cut-text", "target": "div.cinta > div.cinta__track", "reason": "La cinta de servicios en movimiento es un pedido explícito del cliente; tiene botón de pausa y queda quieta con reducir movimiento, así que las palabras cortadas en los bordes son parte del recorrido."},
+  {"check": "one-section", "target": "div.cinta", "reason": "La cinta es la sección 'cinta de servicios' que pidió el cliente, acoplada al pie del hero dentro de la .wrap y no como una franja de borde a borde."},
+  {"check": "row-lines", "target": "div.cinta", "reason": "Es la misma cinta en movimiento que pidió el cliente; corre dentro de los márgenes de la .wrap y tiene pausa."}
+]

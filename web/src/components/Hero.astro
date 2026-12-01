@@ -1,0 +1,54 @@
+---
+// hero split (repartido por deal.mjs) + la cinta de servicios al pie
+const servicios = ['Webs y landings', 'Sistemas de gestión', 'Automatizaciones', 'Desde San Juan, Argentina'];
+const cinta = [...servicios, ...servicios, ...servicios, ...servicios];
+---
+<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text grid hero__grid">
+    <div class="hero__text span-5">
+      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>2 personas en San Juan, Argentina</p>
+      <h1 id="hero-h">Software a medida para negocios de San Juan</h1>
+      <p class="hero__lead">Hacemos webs, sistemas de gestión y automatizaciones para tu negocio. Somos dos, así que hablás siempre con quienes escriben el código.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#contacto">Contanos tu proyecto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <a class="btn btn--secondary" href="#servicios">Ver los servicios</a>
+      </div>
+    </div>
+    <div class="hero__media span-6 start-7" role="img" aria-label="Una terminal con el logo :studio_ y la ficha de un proyecto nuevo: qué necesita el negocio, quiénes lo hacen y cómo se entrega">
+      <div class="term" aria-hidden="true">
+        <div class="term__bar"><i></i><i></i><i></i><span>~/proyectos/nuevo</span></div>
+        <div class="term__body">
+          <p class="logo term__logo"><span class="c">:</span>studio<span class="c caret">_</span></p>
+          <p class="term__row"><b>negocio</b><span>el tuyo</span></p>
+          <p class="term__row"><b>necesita</b><span>turnos online y avisos por mail</span></p>
+          <p class="term__row"><b>equipo</b><span>Alejo y Mia</span></p>
+          <p class="term__row"><b>desde</b><span>San Juan, Argentina</span></p>
+          <p class="term__prompt">$ contanos qué necesitás<span class="caret">_</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cinta" data-cinta>
+    <div class="cinta__track" aria-hidden="true">
+      {cinta.map((s) => <span>{s}</span>)}
+    </div>
+    <p class="tw:sr-only">Servicios: webs y landings, sistemas de gestión y automatizaciones, desde San Juan, Argentina.</p>
+    <button class="cinta__pause" type="button" aria-label="Pausar la cinta" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  </div>
+</section>
+
+<script>
+  const cinta = document.querySelector<HTMLElement>('[data-cinta]');
+  const btn = cinta?.querySelector<HTMLButtonElement>('.cinta__pause');
+  btn?.addEventListener('click', () => {
+    const paused = cinta!.classList.toggle('is-paused');
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.setAttribute('aria-label', paused ? 'Reanudar la cinta' : 'Pausar la cinta');
+    btn.innerHTML = paused
+      ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg>'
+      : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  });
+</script>

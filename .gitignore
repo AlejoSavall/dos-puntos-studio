@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.claude/settings.local.json
+.taste-skill/chrome-*/
+.taste-skill/shots/
+web/.taste-skill/chrome-*/
+web/.taste-skill/shots/
+.env
+.env.*
+web/.taste-skill/gate/
+.taste-skill/gate/

@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+interface Props { title?: string; description?: string; ogImage?: string }
+const {
+  title = ': Studio: software a medida para negocios de San Juan',
+  description = 'Dos Puntos Studio hace webs, sistemas de gestión y automatizaciones a medida. Somos Alejo y Mia, desde San Juan, Argentina.',
+  ogImage = '/share.jpg',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="es" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:image" content={ogImage}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e0f13">
+<!-- <link rel="canonical" href="https://[dominio de : Studio]/"> cuando tengan dominio -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<style is:inline>
+:root {
+  --p-bg: #0e0f13; --p-surface: #1b1d24; --p-ink: #f2f1ec; --p-muted: #9a9fa8;
+  --p-accent: #c6f432; --p-accent-ink: #0e0f13; --p-action: #c6f432; --p-action-ink: #0e0f13;
+  --p-inv-bg: #f2f1ec; --p-inv-surface: #e0dfdb; --p-inv-ink: #0e0f13; --p-inv-muted: #5a5a5c;
+  --p-inv-accent: #0e0f13; --p-inv-accent-ink: #f2f1ec; --p-inv-action: #0e0f13; --p-inv-action-ink: #f2f1ec;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-text: "Space Grotesk", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+</head>
+<body>
+<!-- tipo: service (site-kind other), con la paleta propia de la marca (terminal oscura)
+     reparto: hero split, nav nav-centre, cierre close-type, footer footer-dark, ritmo space, botones solid,
+     marca: el logo propio :studio_ (reemplaza arc); momento: pinned-chapters en #proceso -->
+<slot />
+<script type="module" src="/assets/system.js" is:inline></script>
+<script type="module" src="/assets/motion/motion.js" is:inline></script>
+<script type="module" src="/assets/layout/layout.js" is:inline></script>
+</body>
+</html>
