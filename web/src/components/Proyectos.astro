@@ -1,0 +1,27 @@
+---
+// Proyectos en la portada: los destacados (hasta 3), y el link al catálogo completo.
+import { getCollection } from 'astro:content';
+import ProyectoCard from './ProyectoCard.astro';
+const todos = (await getCollection('proyectos', ({ data }) => !data.borrador))
+  .sort((a, b) => b.data.anio - a.data.anio);
+const destacados = (todos.filter((p) => p.data.destacado).length ? todos.filter((p) => p.data.destacado) : todos).slice(0, 3);
+---
+{destacados.length > 0 && (
+  <section class="section" id="proyectos" aria-labelledby="proyectos-h">
+    <div class="wrap">
+      <div class="grid fill proy-home" data-cantidad={destacados.length}>
+        <div class="span-5 proy-home__texto">
+          <div class="section-head">
+            <p class="t-label mono muted">: proyectos</p>
+            <h2 id="proyectos-h">Proyectos hechos en San Juan</h2>
+            <p>Cada proyecto con el problema que tenía el negocio, lo que construimos y cómo quedó.</p>
+          </div>
+          <a class="link" href="/proyectos">Ver todos los proyectos ({todos.length})</a>
+        </div>
+        <div class="span-6 start-7 proy-home__cards">
+          {destacados.map((p) => <ProyectoCard proyecto={p} grande={destacados.length === 1} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+)}

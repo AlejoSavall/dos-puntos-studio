@@ -1,0 +1,48 @@
+---
+// footer.closing: fila 1 el cierre (close-type con formulario), fila 2 footer-dark
+const correo = 'dospuntostudio.dev@gmail.com';
+const anio = new Date().getFullYear();
+---
+<footer class="footer closing footer--dark ground-inverse g2m" id="contacto" aria-labelledby="contacto-h">
+  <div class="wrap">
+    <div class="closing__cta close--type contacto">
+      <div class="contacto__texto">
+        <div class="section-head">
+          <h2 id="contacto-h">Contanos tu proyecto</h2>
+          <p>Escribinos qué hace tu negocio y qué te gustaría resolver. Con eso alcanza para la primera charla.</p>
+        </div>
+        <p class="t-small muted">O escribinos directo a <a class="link correo" href={`mailto:${correo}`}>{correo}</a></p>
+      </div>
+      <!-- Sin servicio de formularios todavía: el envío abre el mail. Para recibirlo directo, poner la URL de
+           Formspree (o similar) en data-endpoint. -->
+      <form class="form" action={`mailto:${correo}`} method="post" enctype="text/plain" data-endpoint="" data-sent="Tu proyecto nos llegó. Te escribimos por mail." novalidate>
+        <div class="field field--full"><label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-err">
+          <p class="field__error" id="f-nombre-err" hidden>Escribí tu nombre para saber a quién respondemos.</p></div>
+        <div class="field field--full"><label for="f-email">Tu email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+          <p class="field__error" id="f-email-err" hidden>Escribí un email con @, por ejemplo nombre@gmail.com.</p></div>
+        <div class="field field--full"><label for="f-proyecto">Qué necesitás</label>
+          <textarea id="f-proyecto" name="proyecto" required aria-describedby="f-proyecto-err"></textarea>
+          <p class="field__error" id="f-proyecto-err" hidden>Contanos en una o dos líneas qué necesitás.</p></div>
+        <div class="btn-row"><button class="btn btn--primary" type="submit">Contanos tu proyecto</button></div>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="/" aria-label=": Studio, al inicio"><span class="logo"><span class="c">:</span>studio<span class="c caret">_</span></span></a>
+          <p class="footer__lede">Software a medida, desde San Juan.</p>
+        </div>
+        <div class="span-3 footer__col"><h3>Estudio</h3><ul><li><a href="/#servicios">Servicios</a></li><li><a href="/#proceso">Proceso</a></li><li><a href="/proyectos">Proyectos</a></li><li><a href="/#nosotros">Nosotros</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Contacto</h3><ul><li><a href={`mailto:${correo}`}>Email</a></li><li>San Juan, Argentina</li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {anio} : Studio</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>

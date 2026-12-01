@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "service",
+ "category": "software a medida",
+ "primary": "Contanos tu proyecto",
+ "rounds": 3,
+ "start": "2026-12-01T05:42:42.178Z",
+ "by": "gate.mjs --start"
+}

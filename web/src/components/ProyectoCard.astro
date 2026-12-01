@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { proyecto: CollectionEntry<'proyectos'>; grande?: boolean }
+const { proyecto, grande = false } = Astro.props;
+const p = proyecto.data;
+---
+<a class:list={['pcard', { 'pcard--grande': grande }]} href={`/proyectos/${proyecto.id}`} data-tipo={p.tipo}>
+  <div class="pcard__media">
+    <Image src={p.portada} alt={p.portadaAlt} widths={[480, 800, 1200]} sizes={grande ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 1024px) 33vw, 100vw'} loading="lazy" />
+  </div>
+  <div class="pcard__body">
+    <p class="pcard__meta mono"><span>:{p.tipo.toLowerCase()}</span><span>{p.anio}</span></p>
+    <h3 class="pcard__titulo">{p.titulo}</h3>
+    <p class="pcard__resumen">{p.resumen}</p>
+  </div>
+</a>

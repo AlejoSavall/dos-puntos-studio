@@ -1,0 +1,52 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Contacto from '../../components/Contacto.astro';
+
+export async function getStaticPaths() {
+  const proyectos = await getCollection('proyectos', ({ data }) => !data.borrador);
+  return proyectos.map((p) => ({ params: { slug: p.id }, props: { proyecto: p } }));
+}
+
+interface Props { proyecto: CollectionEntry<'proyectos'> }
+const { proyecto } = Astro.props;
+const p = proyecto.data;
+const { Content } = await render(proyecto);
+const og = await getImage({ src: p.portada, width: 1200, format: 'jpg' });
+---
+<Layout title={`${p.titulo}: proyecto de : Studio`} description={p.resumen} ogImage={og.src}>
+  <Nav actual="proyectos" />
+  <main id="top">
+    <article class="section caso" aria-labelledby="caso-h">
+      <div class="wrap">
+        <a class="link caso__volver" href="/proyectos">← Todos los proyectos</a>
+        <header class="caso__head">
+          <p class="pcard__meta mono"><span>:{p.tipo.toLowerCase()}</span><span>{p.anio}</span>{p.cliente && <span>{p.cliente}</span>}</p>
+          <h1 id="caso-h" class="caso__h1">{p.titulo}</h1>
+          <p class="t-lead caso__resumen">{p.resumen}</p>
+          {p.link && <p><a class="btn btn--secondary" href={p.link} target="_blank" rel="noopener">Ver el sitio publicado</a></p>}
+        </header>
+        <div class="caso__portada">
+          <Image src={p.portada} alt={p.portadaAlt} widths={[800, 1280, 1920]} sizes="(min-width: 1440px) 1280px, 100vw" loading="eager" />
+        </div>
+        <div class="caso__cuerpo">
+          <div class="caso__texto"><Content /></div>
+          {p.tecnologias.length > 0 && (
+            <aside class="caso__tec">
+              <h2 class="t-label mono muted">: tecnologías</h2>
+              <ul>{p.tecnologias.map((t) => <li class="chip">{t}</li>)}</ul>
+            </aside>
+          )}
+        </div>
+        {p.galeria.length > 0 && (
+          <div class="caso__galeria">
+            {p.galeria.map((g) => <Image src={g.src} alt={g.alt} widths={[800, 1280]} sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy" />)}
+          </div>
+        )}
+      </div>
+    </article>
+  </main>
+  <Contacto />
+</Layout>
