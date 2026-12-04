@@ -27,8 +27,8 @@ const texto = numero ? 'WhatsApp' : 'Escribinos';
   .wa__icono { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--p-accent-ink); color: var(--p-accent); font-size: 13px; font-weight: 700; }
   @media (hover: hover) { .wa:hover { box-shadow: 0 16px 50px color-mix(in oklab, var(--p-accent) 35%, transparent); } }
   .wa:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 3px; }
-  /* en el celular, solo el ícono: no tapa el contenido */
-  @media (max-width: 639px) { .wa { padding: 0 8px; height: 52px; } .wa__texto { display: none; } .wa__icono { width: 36px; } }
+  /* en el celular, un poco más chico pero con el texto: solo el ícono ":_" no se entendía que era WhatsApp */
+  @media (max-width: 639px) { .wa { height: 48px; padding: 0 16px 0 6px; gap: 8px; font-size: 14px; } .wa__icono { width: 34px; height: 34px; } }
   @media (prefers-reduced-motion: reduce) { .wa { transition: opacity .2s; transform: none; } }
 </style>
 
@@ -37,10 +37,13 @@ const texto = numero ? 'WhatsApp' : 'Escribinos';
   const hero = document.querySelector('.hero');
   const contacto = document.getElementById('contacto');
   if (wa) {
-    // aria-label para el ícono solo (celular): el texto visible se esconde ahí
-    wa.setAttribute('aria-label', wa.textContent!.replace(':_', '').trim());
     let pasoHero = !hero, enContacto = false;
-    const actualizar = () => wa.classList.toggle('visible', pasoHero && !enContacto);
+    const actualizar = () => {
+      const visible = pasoHero && !enContacto;
+      wa.classList.toggle('visible', visible);
+      // escondido (opacity 0) igual se podía enfocar con Tab: inert lo saca del teclado y de los lectores de pantalla
+      wa.inert = !visible;
+    };
     if (hero) new IntersectionObserver(([e]) => { pasoHero = !e.isIntersecting; actualizar(); }, { threshold: 0.2 }).observe(hero);
     if (contacto) new IntersectionObserver(([e]) => { enContacto = e.isIntersecting; actualizar(); }, { threshold: 0.05 }).observe(contacto);
     actualizar();

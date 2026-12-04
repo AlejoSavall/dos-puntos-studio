@@ -154,6 +154,12 @@ html.lenis, html.lenis body { height: auto; }
 /* nav: a 320–380px no entra el botón; el hero lo muestra justo abajo y el menú lo repite */
 @media (max-width: 359px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__toggle { margin-left: auto; } }
 
+/* menú abierto (celular/tablet): el botón de abajo sube para que no lo tape el cartel "Powered by Netlify"
+   (plan gratis, fijo abajo a la derecha, ~61px de alto) */
+@media (max-width: 1023px) {
+  .nav.is-open .nav__actions { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
+
 /* servicios (bento) y proceso (cartas apiladas) miden lo que su contenido, no una pantalla fija:
    el kit le da a cada sección height: 100vh y acá necesitamos más lugar (y lugar para scrollear las cartas) */
 main > section:is(#servicios, #proceso, #proyectos, #nosotros) { height: auto; min-height: 100vh; min-height: 100svh; }
@@ -195,6 +201,8 @@ main > section.catalogo, main > article.caso { height: auto; min-height: 100vh; 
 
 /* página de un proyecto */
 .caso__volver { display: inline-block; margin-bottom: 32px; }
+/* .link agrega sola una "→" al final; este link vuelve, así que lleva solo la "←" del texto */
+.link.caso__volver::after { content: none; }
 .caso__head { display: grid; gap: 16px; max-width: 760px; margin-bottom: 48px; }
 .caso__resumen { margin: 0; }
 .caso__portada { border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
