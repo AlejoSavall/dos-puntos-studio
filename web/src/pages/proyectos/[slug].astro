@@ -18,7 +18,7 @@ const { Content } = await render(proyecto);
 const vt = `proy-${proyecto.id.replace(/[^a-z0-9-]/gi, '-')}`;
 const og = await getImage({ src: p.portada, width: 1200, format: 'jpg' });
 ---
-<Layout title={`${p.titulo}: proyecto de : Studio`} description={p.resumen} ogImage={og.src}>
+<Layout title={`${p.titulo} · : Studio`} description={p.resumen} ogImage={og.src}>
   <Nav actual="proyectos" />
   <main id="top">
     <article class="section caso" aria-labelledby="caso-h">

@@ -20,6 +20,7 @@ const anio = new Date().getFullYear();
            bot-field es una trampa para bots: está oculto, una persona nunca lo llena. -->
       <form class="form" name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field"
         data-endpoint="/" data-sent="Tu proyecto nos llegó. Te escribimos por mail."
+        data-fix="Revisá los campos marcados en rojo ({n})." data-sending="Enviando…"
         data-failed="No se pudo enviar: falló la conexión. Lo que escribiste sigue acá, probá de nuevo." novalidate>
         <input type="hidden" name="form-name" value="contacto">
         <p class="trampa" aria-hidden="true"><label>No completes esto: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
