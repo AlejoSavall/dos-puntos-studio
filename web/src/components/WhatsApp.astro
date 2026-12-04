@@ -13,7 +13,8 @@ const texto = numero ? 'WhatsApp' : 'Escribinos';
 
 <style>
   .wa {
-    position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 45;
+    /* bottom 72px: abajo a la derecha está el cartel "Powered by Netlify" (plan gratis, llega hasta ~61px) */
+    position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 45;
     display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 8px;
     border-radius: 999px; background: var(--p-accent); color: var(--p-accent-ink); text-decoration: none;
     font: 500 15px var(--font-display);
