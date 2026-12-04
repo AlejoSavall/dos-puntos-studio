@@ -1,0 +1,44 @@
+---
+// El botón lima "Contanos tu proyecto" (nav y hero). Al pasar el mouse, el texto sube y desde abajo entra
+// "¡Hablemos!", mientras el fondo pasa de lima a blanco.
+// Los dos textos están apilados en la misma celda de un grid: el botón mide lo que el más largo, así que no
+// cambia de ancho al animar. El segundo es aria-hidden: un lector de pantalla solo lee "Contanos tu proyecto".
+interface Props { href: string; alt?: string }
+const { href, alt = '¡Hablemos!' } = Astro.props;
+---
+<a class="btn btn--primary hablemos" href={href}>
+  <span class="roll">
+    <span class="roll__a"><slot /></span>
+    <span class="roll__b" aria-hidden="true">{alt}</span>
+  </span>
+  <slot name="icono" />
+</a>
+
+<style>
+  .hablemos { transition: background-color .3s, color .3s, box-shadow .35s; }
+
+  /* la "ventana": lo que sale por arriba o entra por abajo queda tapado por el overflow.
+     El padding vertical deja lugar a las letras con cola (p, y) y el margin negativo lo compensa. */
+  .roll { display: inline-grid; overflow: hidden; padding-block: .15em; margin-block: -.15em; }
+  .roll > span { grid-area: 1 / 1; text-align: center; transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+  .roll__b { transform: translateY(110%); }
+
+  /* solo con mouse: en el celular no hay hover y el texto queda fijo */
+  @media (hover: hover) {
+    /* .btn.btn--primary delante: el hover del kit (system.css) tiene el mismo peso y carga después */
+    .btn.btn--primary.hablemos:hover, .btn.btn--primary.hablemos:focus-visible {
+      background: var(--p-ink); color: var(--p-bg);
+      box-shadow: 0 10px 36px color-mix(in oklab, var(--p-ink) 18%, transparent);
+    }
+    .hablemos:hover .roll__a, .hablemos:focus-visible .roll__a { transform: translateY(-110%); }
+    .hablemos:hover .roll__b, .hablemos:focus-visible .roll__b { transform: none; }
+  }
+
+  /* con "reducir movimiento": sin desplazamiento, los textos se cruzan con un fundido */
+  @media (prefers-reduced-motion: reduce) {
+    .roll > span { transition: opacity .2s; transform: none !important; }
+    .roll__b { opacity: 0; }
+    .hablemos:hover .roll__a, .hablemos:focus-visible .roll__a { opacity: 0; }
+    .hablemos:hover .roll__b, .hablemos:focus-visible .roll__b { opacity: 1; }
+  }
+</style>

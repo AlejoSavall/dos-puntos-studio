@@ -14,6 +14,8 @@ interface Props { proyecto: CollectionEntry<'proyectos'> }
 const { proyecto } = Astro.props;
 const p = proyecto.data;
 const { Content } = await render(proyecto);
+// mismo nombre que la imagen de la tarjeta (ProyectoCard.astro) para la transición entre páginas
+const vt = `proy-${proyecto.id.replace(/[^a-z0-9-]/gi, '-')}`;
 const og = await getImage({ src: p.portada, width: 1200, format: 'jpg' });
 ---
 <Layout title={`${p.titulo}: proyecto de : Studio`} description={p.resumen} ogImage={og.src}>
@@ -29,7 +31,7 @@ const og = await getImage({ src: p.portada, width: 1200, format: 'jpg' });
           {p.link && <p><a class="btn btn--secondary" href={p.link} target="_blank" rel="noopener">Ver el sitio publicado</a></p>}
         </header>
         <div class="caso__portada">
-          <Image src={p.portada} alt={p.portadaAlt} widths={[800, 1280, 1920]} sizes="(min-width: 1440px) 1280px, 100vw" loading="eager" />
+          <Image src={p.portada} alt={p.portadaAlt} style={`view-transition-name: ${vt}`} widths={[800, 1280, 1920]} sizes="(min-width: 1440px) 1280px, 100vw" loading="eager" />
         </div>
         <div class="caso__cuerpo">
           <div class="caso__texto"><Content /></div>

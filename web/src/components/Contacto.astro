@@ -1,6 +1,6 @@
 ---
 // footer.closing: fila 1 el cierre (close-type con formulario), fila 2 footer-dark
-const correo = 'dospuntostudio.dev@gmail.com';
+import { correo, whatsappHref, whatsappVisible } from '../data/contacto';
 const anio = new Date().getFullYear();
 ---
 <footer class="footer closing footer--dark ground-inverse g2m" id="contacto" aria-labelledby="contacto-h">
@@ -12,10 +12,17 @@ const anio = new Date().getFullYear();
           <p>Escribinos qué hace tu negocio y qué te gustaría resolver. Con eso alcanza para la primera charla.</p>
         </div>
         <p class="t-small muted">O escribinos directo a <a class="link correo" href={`mailto:${correo}`}>{correo}</a></p>
+        <p class="t-small muted">o por WhatsApp al <a class="link correo" href={whatsappHref} target="_blank" rel="noopener">{whatsappVisible}</a></p>
       </div>
-      <!-- Sin servicio de formularios todavía: el envío abre el mail. Para recibirlo directo, poner la URL de
-           Formspree (o similar) en data-endpoint. -->
-      <form class="form" action={`mailto:${correo}`} method="post" enctype="text/plain" data-endpoint="" data-sent="Tu proyecto nos llegó. Te escribimos por mail." novalidate>
+      <!-- Netlify Forms: al publicar, Netlify detecta este form (data-netlify) y guarda cada envío; en el panel
+           (Forms > contacto > Notifications) se configura que llegue un mail. Con JavaScript lo manda system.js
+           por fetch a data-endpoint y muestra data-sent; sin JavaScript, el navegador lo manda y lleva a /gracias.
+           bot-field es una trampa para bots: está oculto, una persona nunca lo llena. -->
+      <form class="form" name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field"
+        data-endpoint="/" data-sent="Tu proyecto nos llegó. Te escribimos por mail."
+        data-failed="No se pudo enviar: falló la conexión. Lo que escribiste sigue acá, probá de nuevo." novalidate>
+        <input type="hidden" name="form-name" value="contacto">
+        <p class="trampa" aria-hidden="true"><label>No completes esto: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="field field--full"><label for="f-nombre">Tu nombre</label>
           <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-err">
           <p class="field__error" id="f-nombre-err" hidden>Escribí tu nombre para saber a quién respondemos.</p></div>
@@ -26,6 +33,7 @@ const anio = new Date().getFullYear();
           <textarea id="f-proyecto" name="proyecto" required aria-describedby="f-proyecto-err"></textarea>
           <p class="field__error" id="f-proyecto-err" hidden>Contanos en una o dos líneas qué necesitás.</p></div>
         <div class="btn-row"><button class="btn btn--primary" type="submit">Contanos tu proyecto</button></div>
+        <p class="form__legal t-small muted">Al enviar, aceptás que usemos estos datos para responderte, como explica la <a href="/privacidad">política de privacidad</a>.</p>
         <p class="form__status" role="status" data-form-status></p>
       </form>
     </div>
@@ -37,12 +45,65 @@ const anio = new Date().getFullYear();
           <p class="footer__lede">Software a medida, desde San Juan.</p>
         </div>
         <div class="span-3 footer__col"><h3>Estudio</h3><ul><li><a href="/#servicios">Servicios</a></li><li><a href="/#proceso">Proceso</a></li><li><a href="/proyectos">Proyectos</a></li><li><a href="/#nosotros">Nosotros</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>Contacto</h3><ul><li><a href={`mailto:${correo}`}>Email</a></li><li>San Juan, Argentina</li></ul></div>
+        <div class="span-3 footer__col"><h3>Contacto</h3><ul><li><a href={`mailto:${correo}`}>Email</a></li><li><a href={whatsappHref} target="_blank" rel="noopener">WhatsApp</a></li><li>San Juan, Argentina</li></ul></div>
       </div>
+      <!-- la marca gigante: sube desde abajo a medida que llegás al final (el script mueve --sube) -->
+      <!-- cada letra es un <span>: al pasar el mouse salta y arrastra a sus vecinas (una ola) -->
+      <p class="gigante" data-gigante aria-hidden="true">
+        {[...':studio_'].map((l, i) => (
+          <span class:list={['letra', { c: l === ':' || l === '_', caret: l === '_' }]} style={`--i: ${i}`}>{l}</span>
+        ))}
+      </p>
       <div class="footer__legal">
-        <span>&copy; {anio} : Studio</span>
+        <span>&copy; {anio} Dos Puntos Studio · San Juan, Argentina</span>
+        <nav class="footer__legales" aria-label="Legales"><a href="/privacidad">Privacidad</a><a href="/terminos">Términos</a></nav>
         <div class="socials"></div>
       </div>
     </div>
   </div>
 </footer>
+
+<style>
+  /* la trampa para bots: fuera de la pantalla (no display:none, algunos bots lo detectan) */
+  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form__legal { grid-column: 1 / -1; margin: 0; }
+  .form__legal a, .footer__legales a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--p-accent); text-underline-offset: 3px; }
+  .footer__legales { display: flex; gap: 20px; }
+  .footer__legales a { text-decoration-color: transparent; transition: text-decoration-color .2s; }
+  .footer__legales a:hover { text-decoration-color: var(--p-accent); }
+
+  /* el texto mide ~4.2 veces su font-size: con 19vw (y tope 17rem) entra justo en el ancho */
+  .gigante {
+    margin: clamp(48px, 8vw, 96px) 0 0 -0.04em; white-space: nowrap; user-select: none;
+    font: 700 clamp(4rem, 19vw, 17rem)/.8 var(--font-mono); letter-spacing: -0.07em; color: var(--ink);
+    transform: translateY(calc(var(--sube, 0) * 30%)); opacity: calc(1 - var(--sube, 0) * .7);
+  }
+  .gigante .c { color: var(--p-accent); }
+  /* display: flex en vez de texto corrido, así no hay espacios entre los <span> */
+  .gigante { display: flex; }
+  .letra { display: inline-block; transition: transform .5s cubic-bezier(.2, .7, .2, 1), color .3s; }
+  /* la ola: la letra bajo el mouse sube 14%, sus vecinas 7% (:has mira a la siguiente) */
+  @media (hover: hover) {
+    .letra:hover { transform: translateY(-14%); color: var(--p-accent); }
+    .letra:hover + .letra, .letra:has(+ .letra:hover) { transform: translateY(-7%); }
+    .letra.c:hover { color: var(--ink); }
+  }
+</style>
+
+<script>
+  // --sube va de 1 (el footer recién asoma) a 0 (llegaste al final)
+  const gigante = document.querySelector<HTMLElement>('[data-gigante]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (gigante && !reduce) {
+    const footer = gigante.closest('footer')!;
+    let tick = false;
+    const actualizar = () => {
+      tick = false;
+      const r = footer.getBoundingClientRect();
+      const sube = Math.max(0, Math.min(1, (r.bottom - innerHeight) / (r.height * 0.5)));
+      gigante.style.setProperty('--sube', String(sube));
+    };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(actualizar); } }, { passive: true });
+    actualizar();
+  }
+</script>

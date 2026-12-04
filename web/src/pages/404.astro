@@ -1,0 +1,26 @@
+---
+// Netlify muestra esta página para cualquier dirección que no exista
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+---
+<Layout title="Página no encontrada · : Studio" description="Esta página no existe." noindex>
+  <Nav sinContacto />
+  <main id="top" class="aviso">
+    <div class="wrap">
+      <p class="t-label mono muted">: error 404</p>
+      <h1>Acá no hay nada<span class="c">_</span></h1>
+      <p class="aviso__texto">La página que buscás no existe o la movimos. Volvé al inicio o mirá lo que ya hicimos.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/">Ir al inicio</a>
+        <a class="btn btn--secondary" href="/proyectos">Ver proyectos</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .aviso { min-height: 100svh; display: grid; align-items: center; padding-block: 120px 64px; }
+  .aviso h1 { font-size: clamp(2.8rem, 9vw, 6rem); line-height: .95; letter-spacing: var(--display-tracking-xl); margin: 12px 0 20px; }
+  .aviso .c { color: var(--p-accent); font-family: var(--font-mono); }
+  .aviso__texto { max-width: 46ch; color: var(--muted); margin-bottom: 32px; }
+</style>

@@ -1,0 +1,47 @@
+---
+// Franja infinita con las herramientas que usamos. Es un <div> (no un <section>) a propósito:
+// el kit le da a cada <section> de main una pantalla de alto, y esto es una franja finita.
+// ⚠ Dejá solo las herramientas que usen de verdad.
+const tecnologias = [
+  { sigla: 'A', nombre: 'Astro' },
+  { sigla: 'Re', nombre: 'React' },
+  { sigla: 'TS', nombre: 'TypeScript' },
+  { sigla: 'N', nombre: 'Node.js' },
+  { sigla: 'PG', nombre: 'PostgreSQL' },
+  { sigla: 'TW', nombre: 'Tailwind CSS' },
+  { sigla: 'GS', nombre: 'Google Sheets' },
+  { sigla: 'WA', nombre: 'WhatsApp' },
+];
+---
+<div class="tec">
+  <p class="tec__label mono"><span class="dos">:</span> herramientas con las que trabajamos</p>
+  <p class="tw:sr-only">Trabajamos con {tecnologias.map((t) => t.nombre).join(', ')}.</p>
+  <div class="tec__marquee" aria-hidden="true">
+    <!-- la lista va dos veces: cuando la primera termina de salir, la segunda ocupa su lugar y el loop no se corta -->
+    {[0, 1].map(() => (
+      <div class="tec__track">
+        {tecnologias.map((t) => <span class="tec__item"><b>{t.sigla}</b>{t.nombre}</span>)}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .tec { padding: 40px 0; border-block: 1px solid var(--line); overflow: hidden; }
+  .tec__label { margin: 0 0 22px; text-align: center; font-size: 13px; color: var(--muted); }
+  .dos { color: var(--p-accent); }
+  .tec__marquee {
+    display: flex; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .tec__track { display: flex; flex: none; gap: 56px; padding-right: 56px; animation: tec 32s linear infinite; }
+  .tec__marquee:hover .tec__track { animation-play-state: paused; }
+  .tec__item { display: flex; align-items: center; gap: 10px; white-space: nowrap; font: 500 20px var(--font-mono); color: color-mix(in oklab, var(--p-ink) 32%, transparent); transition: color .3s; }
+  .tec__item b { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid currentColor; border-radius: 8px; font-size: 12px; font-weight: 500; transition: background .3s, color .3s, border-color .3s; }
+  .tec__item:hover { color: var(--ink); }
+  .tec__item:hover b { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
+  @keyframes tec { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .tec__track { animation: none; } }
+  @media (max-width: 639px) { .tec__item { font-size: 16px; } .tec__track { gap: 36px; padding-right: 36px; } }
+</style>

@@ -4,10 +4,13 @@ import type { CollectionEntry } from 'astro:content';
 interface Props { proyecto: CollectionEntry<'proyectos'>; grande?: boolean }
 const { proyecto, grande = false } = Astro.props;
 const p = proyecto.data;
+// Mismo nombre que la portada en la página del proyecto: el navegador "vuela" la imagen de una a la otra
+// (View Transitions, ver @view-transition en global.css). Tiene que ser único en cada página.
+const vt = `proy-${proyecto.id.replace(/[^a-z0-9-]/gi, '-')}`;
 ---
 <a class:list={['pcard', { 'pcard--grande': grande }]} href={`/proyectos/${proyecto.id}`} data-tipo={p.tipo}>
   <div class="pcard__media">
-    <Image src={p.portada} alt={p.portadaAlt} widths={[480, 800, 1200]} sizes={grande ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 1024px) 33vw, 100vw'} loading="lazy" />
+    <Image src={p.portada} alt={p.portadaAlt} style={`view-transition-name: ${vt}`} widths={[480, 800, 1200]} sizes={grande ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 1024px) 33vw, 100vw'} loading="lazy" />
   </div>
   <div class="pcard__body">
     <p class="pcard__meta mono"><span>:{p.tipo.toLowerCase()}</span><span>{p.anio}</span></p>
