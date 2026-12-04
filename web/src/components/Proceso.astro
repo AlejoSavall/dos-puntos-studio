@@ -1,74 +1,164 @@
 ---
-// pinned-chapters (momento repartido): la sección queda fija mientras se abren los 4 pasos
+// Proceso como "cartas apiladas": cada paso es una carta sticky que, al scrollear, tapa a la anterior.
+// La de atrás se achica y se oscurece (lo calcula el script). La última es lima: el único golpe de color.
+// Las ventanitas de cada paso (.paso, .burbuja, .doc, .barra, .consola) vienen de global.css.
 ---
-<section class="section" id="proceso" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="proceso-h">
-  <div class="wrap mo-pc__grid">
-    <div class="mo-pc__text">
-      <h2 id="proceso-h">Cada proyecto, en 4 pasos</h2>
-      <ol class="mo-pc__steps">
-        <li class="mo-pc__step">
-          <h3><span class="mono" style="color: var(--p-accent)">:1</span> Nos contás qué necesitás</h3>
-          <p>Una charla en San Juan o por videollamada. Te preguntamos cómo trabaja tu negocio hoy y qué te gustaría cambiar.</p>
-          <figure class="mo-pc__visual" role="img" aria-label="Un chat: el cliente cuenta que anota los turnos en un cuaderno y le respondemos con una pregunta">
-            <div class="paso" aria-hidden="true">
-              <div class="win__bar"><i></i><i></i><i></i><span>primera charla</span></div>
-              <div class="win__body">
-                <p class="burbuja">Hoy anoto los turnos en un cuaderno y a veces se me pisan.</p>
-                <p class="burbuja burbuja--yo">¿Cuántos turnos das por día y quién los carga?</p>
-                <p class="burbuja">Unos 20. Los cargo yo, entre paciente y paciente.</p>
-              </div>
-            </div>
-          </figure>
-        </li>
-        <li class="mo-pc__step">
-          <h3><span class="mono" style="color: var(--p-accent)">:2</span> Te pasamos una propuesta</h3>
-          <p>Por escrito: qué vamos a hacer, en qué orden, cuánto cuesta y cuándo lo tenés.</p>
-          <figure class="mo-pc__visual" role="img" aria-label="Una propuesta escrita con alcance, etapas, precio y fecha de entrega">
-            <div class="paso" aria-hidden="true">
-              <div class="win__bar"><i></i><i></i><i></i><span>propuesta.pdf</span></div>
-              <div class="win__body doc">
-                <p><b>Alcance</b> <span>turnos online + recordatorio por mail</span></p>
-                <p class="ok">Etapa 1: agenda y carga de turnos</p>
-                <p class="ok">Etapa 2: reserva desde la web</p>
-                <p class="ok">Etapa 3: recordatorios automáticos</p>
-                <p><b>Precio</b> <span>detallado por etapa</span></p>
-                <p><b>Entrega</b> <span>con fecha para cada etapa</span></p>
-              </div>
-            </div>
-          </figure>
-        </li>
-        <li class="mo-pc__step">
-          <h3><span class="mono" style="color: var(--p-accent)">:3</span> Lo construimos por etapas</h3>
-          <p>Al final de cada etapa te mostramos lo hecho y lo probás antes de seguir.</p>
-          <figure class="mo-pc__visual" role="img" aria-label="El avance del proyecto: la etapa 1 terminada, la etapa 2 por la mitad y la 3 sin empezar">
-            <div class="paso" aria-hidden="true">
-              <div class="win__bar"><i></i><i></i><i></i><span>avance</span></div>
-              <div class="win__body doc" style="gap: 20px">
-                <div><p><b>Etapa 1</b> <span>· lista para probar</span></p><div class="barra"><i style="width: 100%"></i></div></div>
-                <div><p><b>Etapa 2</b> <span>· en desarrollo</span></p><div class="barra"><i style="width: 55%"></i></div></div>
-                <div><p><b>Etapa 3</b> <span>· después</span></p><div class="barra"><i style="width: 0%"></i></div></div>
-              </div>
-            </div>
-          </figure>
-        </li>
-        <li class="mo-pc__step">
-          <h3><span class="mono" style="color: var(--p-accent)">:4</span> Lo publicamos y te acompañamos</h3>
-          <p>Lo ponemos en línea, te enseñamos a usarlo y seguimos ahí para los ajustes.</p>
-          <figure class="mo-pc__visual" role="img" aria-label="Una consola que muestra el sistema publicado y en línea">
-            <div class="paso" aria-hidden="true">
-              <div class="win__bar"><i></i><i></i><i></i><span>terminal</span></div>
-              <div class="win__body consola">
-                <p><span class="g">$</span> publicar --produccion</p>
-                <p class="g">armando el sitio…</p>
-                <p class="g">subiendo archivos…</p>
-                <p><span class="l">✓</span> en línea: turnos.tunegocio.com.ar</p>
-                <p><span class="g">$</span> <span class="caret" style="color: var(--p-accent)">_</span></p>
-              </div>
-            </div>
-          </figure>
-        </li>
-      </ol>
+<section class="section" id="proceso" aria-labelledby="proceso-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="proceso-h">Cada proyecto, en 4 pasos<span class="dos">:</span></h2>
     </div>
-    <div class="mo-pc__visuals frame"></div>
+
+    <ol class="stack" data-stack>
+      <li class="sc" style="--i: 0">
+        <div class="sc__text">
+          <span class="num mono">:1</span>
+          <h3>Nos contás qué necesitás</h3>
+          <p>Una charla en San Juan o por videollamada. Te preguntamos cómo trabaja tu negocio hoy y qué te gustaría cambiar.</p>
+        </div>
+        <figure class="sc__vis" role="img" aria-label="Un chat: el cliente cuenta que anota los turnos en un cuaderno y le respondemos con una pregunta">
+          <div class="paso" aria-hidden="true">
+            <div class="win__bar"><i></i><i></i><i></i><span>primera charla</span></div>
+            <div class="win__body">
+              <p class="burbuja">Hoy anoto los turnos en un cuaderno y a veces se me pisan.</p>
+              <p class="burbuja burbuja--yo">¿Cuántos turnos das por día y quién los carga?</p>
+              <p class="burbuja">Unos 20. Los cargo yo, entre paciente y paciente.</p>
+            </div>
+          </div>
+        </figure>
+      </li>
+
+      <li class="sc" style="--i: 1">
+        <div class="sc__text">
+          <span class="num mono">:2</span>
+          <h3>Te pasamos una propuesta</h3>
+          <p>Por escrito: qué vamos a hacer, en qué orden, cuánto cuesta y cuándo lo tenés.</p>
+        </div>
+        <figure class="sc__vis" role="img" aria-label="Una propuesta escrita con alcance, etapas, precio y fecha de entrega">
+          <div class="paso" aria-hidden="true">
+            <div class="win__bar"><i></i><i></i><i></i><span>propuesta.pdf</span></div>
+            <div class="win__body doc">
+              <p><b>Alcance</b> <span>turnos online + recordatorio por mail</span></p>
+              <p class="ok">Etapa 1: agenda y carga de turnos</p>
+              <p class="ok">Etapa 2: reserva desde la web</p>
+              <p class="ok">Etapa 3: recordatorios automáticos</p>
+              <p><b>Precio</b> <span>detallado por etapa</span></p>
+              <p><b>Entrega</b> <span>con fecha para cada etapa</span></p>
+            </div>
+          </div>
+        </figure>
+      </li>
+
+      <li class="sc" style="--i: 2">
+        <div class="sc__text">
+          <span class="num mono">:3</span>
+          <h3>Lo construimos por etapas</h3>
+          <p>Al final de cada etapa te mostramos lo hecho y lo probás antes de seguir.</p>
+        </div>
+        <figure class="sc__vis" role="img" aria-label="El avance del proyecto: la etapa 1 terminada, la etapa 2 por la mitad y la 3 sin empezar">
+          <div class="paso" aria-hidden="true">
+            <div class="win__bar"><i></i><i></i><i></i><span>avance</span></div>
+            <div class="win__body doc" style="gap: 20px">
+              <div><p><b>Etapa 1</b> <span>· lista para probar</span></p><div class="barra"><i style="width: 100%"></i></div></div>
+              <div><p><b>Etapa 2</b> <span>· en desarrollo</span></p><div class="barra"><i style="width: 55%"></i></div></div>
+              <div><p><b>Etapa 3</b> <span>· después</span></p><div class="barra"><i style="width: 0%"></i></div></div>
+            </div>
+          </div>
+        </figure>
+      </li>
+
+      <li class="sc sc--lima" style="--i: 3">
+        <div class="sc__text">
+          <span class="num mono">:4</span>
+          <h3>Lo publicamos y te acompañamos</h3>
+          <p>Lo ponemos en línea, te enseñamos a usarlo y seguimos ahí para los ajustes.</p>
+        </div>
+        <figure class="sc__vis" role="img" aria-label="Una consola que muestra el sistema publicado y en línea">
+          <div class="paso" aria-hidden="true">
+            <div class="win__bar"><i></i><i></i><i></i><span>terminal</span></div>
+            <div class="win__body consola">
+              <p><span class="g">$</span> publicar --produccion</p>
+              <p class="g">armando el sitio…</p>
+              <p class="g">subiendo archivos…</p>
+              <p><span class="l">✓</span> en línea: turnos.tunegocio.com.ar</p>
+              <p><span class="g">$</span> <span class="caret" style="color: var(--p-accent)">_</span></p>
+            </div>
+          </div>
+        </figure>
+      </li>
+    </ol>
   </div>
 </section>
+
+<style>
+  .dos { color: var(--p-accent); }
+
+  .stack { list-style: none; margin: 0; padding: 0; }
+
+  /* cada carta se pega arriba (debajo del nav), un poco más abajo que la anterior (--i) */
+  .sc {
+    position: sticky; top: calc(var(--nav, 72px) + 24px + var(--i) * 24px);
+    min-height: min(520px, 72vh); margin-bottom: 32px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center;
+    padding: clamp(24px, 4vw, 56px); border-radius: 28px;
+    background: var(--surface); border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent);
+    box-shadow: 0 -24px 60px rgb(0 0 0 / .45);
+    transform-origin: 50% 0; will-change: transform;
+  }
+  /* alternamos dos tonos de superficie para que se note el borde de cada carta */
+  .sc:nth-child(even) { background: color-mix(in oklab, var(--surface) 88%, var(--p-ink)); }
+  /* .sc.sc--lima (dos clases) para ganarle en especificidad a .sc:nth-child(even) */
+  .sc.sc--lima { background: var(--p-accent); color: var(--p-accent-ink); border: 0; }
+
+  .num { font-size: 14px; color: var(--p-accent); }
+  .sc h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(32px, 3.8vw, 56px); letter-spacing: -0.04em; line-height: 1; margin: 14px 0 16px; }
+  /* .sc__text p (y no .sc p): si no, el gris también pisaba los textos de las ventanitas */
+  .sc__text p { margin: 0; color: var(--muted); font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
+  .sc--lima .num, .sc--lima .sc__text p { color: color-mix(in oklab, var(--p-accent-ink) 72%, transparent); }
+
+  /* la ventanita: siempre con los colores oscuros, aunque la carta sea lima */
+  /* min-height (no height): si el contenido de la ventana es más alto, la ventana crece en vez de cortarlo */
+  .sc__vis { margin: 0; min-height: 340px; display: flex; color: var(--ink); }
+  .sc__vis .paso { height: auto; flex: 1; }
+  .sc__vis .paso { background: var(--bg); border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); }
+  .sc--lima .paso { box-shadow: 0 20px 50px rgb(0 0 0 / .25); }
+
+  @media (max-width: 1023px) {
+    .sc { grid-template-columns: 1fr; min-height: 0; top: calc(var(--nav, 56px) + 12px + var(--i) * 14px); }
+    .sc__vis { min-height: 240px; }
+  }
+  @media (max-width: 639px) {
+    .sc { border-radius: 22px; margin-bottom: 20px; }
+    .sc__vis { min-height: 200px; }
+  }
+</style>
+
+<script>
+  // La carta de atrás se achica y se oscurece a medida que la siguiente la tapa.
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-stack] .sc')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    cards.forEach((card, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      const r = card.getBoundingClientRect();
+      const nr = next.getBoundingClientRect();
+      // p va de 0 (la siguiente todavía no llegó) a 1 (la tapó entera)
+      const p = Math.max(0, Math.min(1, (r.bottom - nr.top) / r.height));
+      // 3D: además de achicarse, la carta se "acuesta" hacia atrás, como una pila de papeles
+      card.style.transform = `perspective(1400px) rotateX(${p * 9}deg) scale(${1 - p * 0.07})`;
+      card.style.filter = `brightness(${1 - p * 0.45})`;
+    });
+  };
+
+  if (!reduce) {
+    // requestAnimationFrame: calculamos como mucho una vez por cuadro, no en cada evento de scroll
+    addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+</script>

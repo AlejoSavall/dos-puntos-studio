@@ -1,0 +1,8 @@
+# Config de Netlify: la web final está en la carpeta web/ (web-v2/ es la de pruebas y no se publica)
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

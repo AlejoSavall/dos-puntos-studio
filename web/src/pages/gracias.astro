@@ -1,0 +1,27 @@
+---
+// A esta página llega quien manda el formulario sin JavaScript (con JavaScript, el aviso aparece en el mismo
+// formulario). No se indexa ni va al sitemap.
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+---
+<Layout title="¡Gracias! · : Studio" description="Tu mensaje nos llegó." noindex>
+  <Nav sinContacto />
+  <main id="top" class="aviso">
+    <div class="wrap">
+      <p class="t-label mono muted">: mensaje enviado</p>
+      <h1>Tu proyecto nos llegó<span class="c">_</span></h1>
+      <p class="aviso__texto">Lo leemos y te escribimos por mail. Mientras tanto, podés mirar lo que ya hicimos.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/proyectos">Ver proyectos</a>
+        <a class="btn btn--secondary" href="/">Volver al inicio</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .aviso { min-height: 100svh; display: grid; align-items: center; padding-block: 120px 64px; }
+  .aviso h1 { font-size: clamp(2.8rem, 9vw, 6rem); line-height: .95; letter-spacing: var(--display-tracking-xl); margin: 12px 0 20px; }
+  .aviso .c { color: var(--p-accent); font-family: var(--font-mono); }
+  .aviso__texto { max-width: 46ch; color: var(--muted); margin-bottom: 32px; }
+</style>

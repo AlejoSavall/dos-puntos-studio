@@ -1,131 +1,289 @@
 ---
-// Servicios con scroll fijo: en escritorio la sección mide 3 pantallas, el contenido queda fijo
-// y cada tercio de scroll activa un servicio (el nombre se enciende y la ventana cambia).
-// En celular, tablet o con "reducir movimiento": cada servicio con su ventana debajo, sin fijar nada.
+// Servicios como "bento vivo": una grilla de tarjetas donde cada servicio se muestra funcionando.
+// :01 el sitio se arma solo · :02 los turnos se confirman · :03 un pedido recorre el flujo.
+// Las animaciones arrancan recién cuando la tarjeta entra en pantalla (IntersectionObserver)
+// y con "reducir movimiento" se muestra directamente el estado final.
 ---
-<section class="section sv" id="servicios" aria-labelledby="servicios-h" data-sv>
-    <div class="wrap sv__grid">
-      <div class="sv__text">
-        <div class="section-head">
-          <h2 id="servicios-h">Lo que hacemos para tu negocio</h2>
-          <p>Tres servicios, todos hechos a medida de cómo trabajás hoy.</p>
-        </div>
-        <ol class="sv__list">
-          <li class="sv__item" data-sv-item>
-            <button class="sv__name" type="button" data-sv-go="0"><span class="mono sv__num">:01</span>Webs y landings</button>
-            <p class="sv__desc">Tu sitio con tus textos y tus fotos, rápido en el celular y fácil de encontrar en Google.</p>
-            <div class="sv__win win" role="img" aria-label="Una ventana de navegador con una landing: titular, texto y un botón en lima">
-              <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>tunegocio.com.ar</span></div>
-              <div class="win__body" aria-hidden="true">
-                <div class="tw:flex tw:items-center tw:justify-between"><div class="sk" style="width: 96px; height: 14px"></div><div class="tw:flex tw:gap-3"><div class="sk" style="width: 48px; height: 10px"></div><div class="sk" style="width: 48px; height: 10px"></div><div class="sk" style="width: 48px; height: 10px"></div></div></div>
-                <div class="sk" style="margin-top: 32px; height: 30px; width: 78%"></div>
-                <div class="sk" style="height: 30px; width: 56%"></div>
-                <div class="sk" style="height: 12px; width: 70%; margin-top: 12px"></div>
-                <div class="sk" style="height: 12px; width: 62%"></div>
-                <div class="sk sk--lima" style="height: 40px; width: 160px; margin-top: 16px"></div>
-                <div class="tw:grid tw:grid-cols-3 tw:gap-3 sv__cards"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
-              </div>
-            </div>
-          </li>
-          <li class="sv__item" data-sv-item>
-            <button class="sv__name" type="button" data-sv-go="1"><span class="mono sv__num">:02</span>Sistemas de gestión</button>
-            <p class="sv__desc">Turnos, stock, ventas o clientes en un sistema armado alrededor de tu forma de trabajar.</p>
-            <div class="sv__win win" role="img" aria-label="Un sistema de turnos: una tabla con horarios, clientes y su estado">
-              <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>turnos · hoy</span></div>
-              <div class="win__body" aria-hidden="true">
-                <table class="tabla">
-                  <thead><tr><th>Hora</th><th>Cliente</th><th>Servicio</th><th>Estado</th></tr></thead>
-                  <tbody>
-                    <tr><td>09:00</td><td>Lucía G.</td><td>Consulta</td><td><span class="chip chip--ok">confirmado</span></td></tr>
-                    <tr><td>09:45</td><td>Martín R.</td><td>Control</td><td><span class="chip chip--ok">confirmado</span></td></tr>
-                    <tr><td>10:30</td><td>Sofía P.</td><td>Consulta</td><td><span class="chip">pendiente</span></td></tr>
-                    <tr><td>11:15</td><td>Diego A.</td><td>Primera vez</td><td><span class="chip chip--ok">confirmado</span></td></tr>
-                    <tr><td>12:00</td><td>libre</td><td>—</td><td><span class="chip">disponible</span></td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </li>
-          <li class="sv__item" data-sv-item>
-            <button class="sv__name" type="button" data-sv-go="2"><span class="mono sv__num">:03</span>Automatizaciones</button>
-            <p class="sv__desc">Lo que hoy copiás a mano de una planilla a otra, que pase solo y sin errores de tipeo.</p>
-            <div class="sv__win win" role="img" aria-label="Un flujo automático: llega un pedido, se carga en la planilla y se avisa al cliente">
-              <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>flujo · pedidos</span></div>
-              <div class="win__body" aria-hidden="true" style="justify-content: center">
-                <div class="flujo">
-                  <div>Llega un pedido por la web <small>12:04</small></div>
-                  <div>Se carga en la planilla de ventas <small>12:04</small></div>
-                  <div>Se descuenta del stock <small>12:04</small></div>
-                  <div class="fin">Se le avisa al cliente por mail <small>12:05</small></div>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ol>
-        <div class="sv__progress" aria-hidden="true"><i></i></div>
-      </div>
-      <div class="sv__frame" aria-live="polite"></div>
+<section class="section" id="servicios" aria-labelledby="servicios-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="servicios-h">Lo que hacemos<span class="dos">:</span></h2>
+      <p>Tres servicios, todos hechos a medida de cómo trabajás hoy.</p>
     </div>
+
+    <div class="bento">
+      <!-- :01 Webs -->
+      <article class="svc svc--web">
+        <span class="num mono">:01</span>
+        <h3>Webs y landings</h3>
+        <p>Tu sitio con tus textos y tus fotos, rápido en el celular y fácil de encontrar en Google.</p>
+        <div class="mb" data-web role="img" aria-label="Un sitio de una panadería que se arma solo: titular, texto, botón y productos">
+          <div class="mb__bar" aria-hidden="true"><i></i><i></i><i></i><span>panaderialaesquina.com.ar</span></div>
+          <div class="mb__body" aria-hidden="true">
+            <div class="mb__title" data-type="Pan casero, todos los días"></div>
+            <div class="linea pieza" style="--d: 1; width: 82%"></div>
+            <div class="linea pieza" style="--d: 2; width: 64%"></div>
+            <div class="mb__btn pieza" style="--d: 3">Pedí online →</div>
+            <div class="mb__grid"><div class="pieza" style="--d: 4"></div><div class="pieza" style="--d: 5"></div><div class="pieza" style="--d: 6"></div></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- :02 Gestión -->
+      <article class="svc svc--ges">
+        <span class="num mono">:02</span>
+        <h3>Sistemas de gestión</h3>
+        <p>Turnos, stock o clientes en un sistema armado alrededor de tu forma de trabajar.</p>
+        <div class="ges" role="img" aria-label="Una agenda de turnos donde los pendientes se van confirmando">
+          <div class="ges__head mono" aria-hidden="true"><span>turnos · hoy</span><span>confirmados <b data-count>0/0</b></span></div>
+          <ul class="ges__list" data-ges aria-hidden="true">
+            <li><time class="mono">09:00</time><span>Lucía G.</span><span class="estado ok">confirmado</span></li>
+            <li><time class="mono">09:45</time><span>Martín R.</span><span class="estado">pendiente</span></li>
+            <li><time class="mono">10:30</time><span>Sofía P.</span><span class="estado">pendiente</span></li>
+            <li><time class="mono">11:15</time><span>Diego A.</span><span class="estado ok">confirmado</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- :03 Automatizaciones -->
+      <article class="svc svc--auto">
+        <span class="num mono">:03</span>
+        <h3>Automatizaciones</h3>
+        <p>Lo que hoy copiás a mano de una planilla a otra, que pase solo.</p>
+        <div role="img" aria-label="Un pedido que pasa solo por la planilla, el stock y termina en un mail al cliente">
+          <div class="flow" data-flow aria-hidden="true">
+            <div class="flow__track"><div class="flow__fill"></div><div class="flow__dot"></div></div>
+            <div class="node"><span>01</span><small>pedido</small></div>
+            <div class="node"><span>02</span><small>planilla</small></div>
+            <div class="node"><span>03</span><small>stock</small></div>
+            <div class="node"><span>04</span><small>mail</small></div>
+          </div>
+          <div class="log mono" data-log aria-hidden="true"><b>12:04</b> · esperando pedido…</div>
+        </div>
+      </article>
+
+      <!-- llamada a la acción -->
+      <a class="svc svc--cta" href="#contacto">
+        <strong>¿No sabés cuál necesitás? Contanos qué te pasa.</strong>
+        <span class="arrow mono" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
 </section>
 
+<style>
+  .dos { color: var(--p-accent); }
+
+  /* ---------- la grilla ---------- */
+  .bento { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .svc--web { grid-column: span 3; grid-row: span 2; display: flex; flex-direction: column; }
+  .svc--ges, .svc--auto { grid-column: span 3; }
+  .svc--cta { grid-column: 1 / -1; }
+  @media (max-width: 1023px) {
+    .bento > * { grid-column: 1 / -1; grid-row: auto; }
+  }
+
+  /* ---------- la tarjeta ---------- */
+  .svc {
+    position: relative; isolation: isolate; overflow: hidden;
+    background: var(--surface); border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent);
+    border-radius: var(--r-lg); padding: clamp(22px, 2.4vw, 32px);
+    /* 3D: la tarjeta se inclina hacia el mouse (el script mueve --rx / --ry) */
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: border-color .4s, transform .6s cubic-bezier(.2, .7, .2, 1);
+  }
+  .svc.tilt { transition: border-color .4s, transform .12s linear; }
+  /* luz que sigue al mouse: el script actualiza --x e --y */
+  .svc::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), color-mix(in oklab, var(--p-accent) 10%, transparent), transparent 45%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .svc:hover { border-color: color-mix(in oklab, var(--p-accent) 28%, transparent); }
+    .svc:hover::before { opacity: 1; }
+  }
+  .num { font-size: 13px; color: var(--p-accent); }
+  .svc h3 { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -0.025em; line-height: 1.15; margin: 10px 0 6px; }
+  .svc p { color: var(--muted); margin: 0; max-width: 42ch; line-height: 1.5; }
+
+  .svc--cta {
+    background: var(--p-accent); color: var(--p-accent-ink); border: 0; text-decoration: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .svc--cta strong { font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 2vw, 26px); letter-spacing: -0.02em; }
+  .arrow { font-size: 24px; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .svc--cta:hover .arrow { transform: translateX(8px); }
+  .svc--cta:focus-visible { outline: 2px solid var(--p-accent); outline-offset: 4px; }
+
+  /* ---------- :01 el mini sitio ---------- */
+  .mb { margin-top: 28px; flex: 1; min-height: 300px; display: flex; flex-direction: column; background: var(--bg); border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); border-radius: 14px; overflow: hidden; }
+  .mb__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); }
+  .mb__bar i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--p-ink) 16%, transparent); }
+  .mb__bar span { margin-left: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+  .mb__body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: clamp(18px, 2.2vw, 28px); }
+  .mb__title { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.1vw, 30px); letter-spacing: -0.03em; line-height: 1.05; min-height: 2.1em; }
+  .mb__title::after { content: '_'; color: var(--p-accent); animation: titila 1s steps(1) infinite; }
+  .linea { height: 9px; border-radius: 5px; background: color-mix(in oklab, var(--p-ink) 12%, transparent); }
+  .mb__btn { align-self: flex-start; margin-top: 6px; padding: 9px 14px; border-radius: 8px; background: var(--p-accent); color: var(--p-accent-ink); font-family: var(--font-mono); font-size: 12px; }
+  .mb__grid { flex: 1; min-height: 90px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 14px; }
+  .mb__grid div { border-radius: 8px; background: color-mix(in oklab, var(--p-ink) 5%, transparent); border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); }
+  /* antes de armarse es un boceto casi transparente; con .built cada pieza aparece con su retraso (--d) */
+  .pieza { opacity: .12; transform: translateY(10px); transition: opacity .3s, transform .3s; }
+  .mb.built .pieza { opacity: 1; transform: none; transition: opacity .5s, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d) * 110ms); }
+
+  /* ---------- :02 los turnos ---------- */
+  .ges { margin-top: 22px; padding: 6px 0; background: var(--bg); border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); border-radius: 14px; }
+  .ges__head { display: flex; justify-content: space-between; padding: 8px 16px 10px; font-size: 11px; color: var(--muted); border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); }
+  .ges__head b { font-weight: 500; color: var(--ink); }
+  .ges__list { list-style: none; margin: 0; padding: 0; height: 168px; overflow: hidden; }
+  .ges__list li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 10px; height: 42px; padding: 0 16px; font-size: 14px; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); }
+  .ges__list li.entra { animation: entra .6s cubic-bezier(.2, .7, .2, 1); }
+  .ges__list time { font-size: 12px; color: var(--muted); }
+  .estado { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; border-radius: 99px; border: 1px solid color-mix(in oklab, var(--p-ink) 18%, transparent); color: var(--muted); transition: all .35s; }
+  .estado.ok { background: color-mix(in oklab, var(--p-accent) 12%, transparent); border-color: transparent; color: var(--p-accent); }
+  .estado.pop { animation: pop .5s cubic-bezier(.2, .7, .2, 1); }
+
+  /* ---------- :03 el flujo ---------- */
+  .flow { position: relative; display: flex; margin-top: 30px; }
+  /* la vía va del centro del primer nodo (12.5%) al centro del último (87.5%) */
+  .flow__track { position: absolute; left: 12.5%; right: 12.5%; top: 18px; height: 2px; background: color-mix(in oklab, var(--p-ink) 12%, transparent); }
+  .flow__fill { position: absolute; inset: 0; background: var(--p-accent); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .flow__dot { position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--p-accent); box-shadow: 0 0 0 6px color-mix(in oklab, var(--p-accent) 18%, transparent), 0 0 24px color-mix(in oklab, var(--p-accent) 60%, transparent); transition: left .8s cubic-bezier(.2, .7, .2, 1); }
+  .flow.sin-anim .flow__fill, .flow.sin-anim .flow__dot { transition: none; }
+  .node { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; }
+  .node span { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 1px solid color-mix(in oklab, var(--p-ink) 20%, transparent); font-family: var(--font-mono); font-size: 12px; color: var(--muted); transition: all .4s; }
+  .node small { font-family: var(--font-mono); font-size: 11px; color: var(--muted); transition: color .4s; }
+  .node.on span { background: var(--p-accent); border-color: var(--p-accent); color: var(--p-accent-ink); }
+  .node.on small { color: var(--ink); }
+  .log { margin-top: 22px; padding: 10px 14px; font-size: 12px; color: var(--muted); background: var(--bg); border: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); border-radius: 10px; }
+  .log :global(b) { font-weight: 400; color: var(--p-accent); }
+
+  @keyframes titila { 50% { opacity: 0; } }
+  @keyframes entra { from { opacity: 0; transform: translateY(100%); } }
+  @keyframes pop { 40% { transform: scale(1.15); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .svc *, .svc::before { animation: none !important; transition: none !important; }
+  }
+</style>
+
 <script>
-  const sec = document.querySelector<HTMLElement>('[data-sv]');
-  if (sec) {
-    const items = [...sec.querySelectorAll<HTMLElement>('[data-sv-item]')];
-    const wins = items.map((it) => it.querySelector<HTMLElement>('.sv__win')!);
-    const frame = sec.querySelector<HTMLElement>('.sv__frame')!;
-    const bar = sec.querySelector<HTMLElement>('.sv__progress i')!;
-    const mq = matchMedia('(min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
-    let current = -1;
-    let ticking = false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-    const show = (i: number) => {
-      if (i === current) return;
-      current = i;
-      items.forEach((it, n) => it.classList.toggle('is-on', n === i));
-      wins.forEach((w, n) => {
-        w.classList.toggle('is-on', n === i);
-        w.classList.toggle('is-past', n < i);
-      });
-    };
+  // Ejecuta fn una sola vez, cuando el elemento entra en pantalla
+  function whenVisible(el: Element, fn: () => void) {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { io.disconnect(); fn(); }
+    }, { threshold: 0.3 });
+    io.observe(el);
+  }
 
-    const update = () => {
-      ticking = false;
-      const total = sec.offsetHeight - innerHeight;
-      const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total));
-      bar.style.transform = `scaleX(${p})`;
-      show(Math.min(items.length - 1, Math.floor(p * items.length)));
-    };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-
-    const setLive = (on: boolean) => {
-      sec.classList.toggle('is-live', on);
-      if (on) {
-        wins.forEach((w) => frame.append(w));
-        current = -1;
-        update();
-        addEventListener('scroll', onScroll, { passive: true });
-        addEventListener('resize', onScroll);
-      } else {
-        removeEventListener('scroll', onScroll);
-        removeEventListener('resize', onScroll);
-        wins.forEach((w, n) => { items[n].append(w); w.classList.remove('is-on', 'is-past'); });
-        items.forEach((it) => it.classList.remove('is-on'));
-        current = -1;
-      }
-    };
-
-    // Tocar un servicio lleva el scroll a su tercio de la sección
-    sec.querySelectorAll<HTMLButtonElement>('[data-sv-go]').forEach((b) => {
-      b.addEventListener('click', () => {
-        if (!sec.classList.contains('is-live')) return;
-        const i = Number(b.dataset.svGo);
-        const total = sec.offsetHeight - innerHeight;
-        scrollTo({ top: sec.offsetTop + total * ((i + 0.5) / items.length), behavior: 'smooth' });
-      });
+  // ---------- luz que sigue al mouse + inclinación 3D ----------
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll<HTMLElement>('#servicios .svc').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${e.clientX - r.left}px`);
+      card.style.setProperty('--y', `${e.clientY - r.top}px`);
+      if (!fino || reduce) return;
+      // de -0.5 a 0.5 según dónde está el mouse; la tarjeta "mira" hacia el cursor (hasta 5°)
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.classList.add('tilt');
+      card.style.setProperty('--ry', `${px * 5}deg`);
+      card.style.setProperty('--rx', `${-py * 5}deg`);
     });
+    card.addEventListener('pointerleave', () => {
+      card.classList.remove('tilt'); // vuelve con la transición lenta
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  });
 
-    setLive(mq.matches);
-    mq.addEventListener('change', (e) => setLive(e.matches));
+  // ---------- :01 el sitio se escribe y se arma ----------
+  const web = document.querySelector<HTMLElement>('[data-web]')!;
+  const title = web.querySelector<HTMLElement>('[data-type]')!;
+  const fullTitle = title.dataset.type!;
+  if (reduce) {
+    title.textContent = fullTitle;
+    web.classList.add('built');
+  } else {
+    whenVisible(web, async () => {
+      while (true) {
+        web.classList.remove('built');
+        title.textContent = '';
+        await wait(700);
+        for (const ch of fullTitle) { title.textContent += ch; await wait(55); }
+        web.classList.add('built');
+        await wait(5200);
+      }
+    });
+  }
+
+  // ---------- :02 turnos que se confirman ----------
+  const ges = document.querySelector<HTMLElement>('[data-ges]')!;
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const nombres = ['Ana L.', 'Pablo M.', 'Carla T.', 'Juan B.', 'Vale S.', 'Nico F.'];
+  let hora = 12 * 60;
+  let n = 0;
+  const updateCount = () => {
+    count.textContent = `${ges.querySelectorAll('.estado.ok').length}/${ges.children.length}`;
+  };
+  updateCount();
+  if (!reduce) {
+    whenVisible(ges, () => setInterval(() => {
+      const pendiente = ges.querySelector<HTMLElement>('.estado:not(.ok)');
+      if (pendiente && Math.random() > 0.3) {
+        // se confirma un turno pendiente
+        pendiente.classList.add('ok', 'pop');
+        pendiente.textContent = 'confirmado';
+        setTimeout(() => pendiente.classList.remove('pop'), 500);
+      } else {
+        // entra un turno nuevo abajo y se va el de arriba.
+        // Clonamos una fila existente (en vez de crearla con innerHTML) para que conserve
+        // el atributo que Astro usa para aplicar los estilos del componente.
+        const li = ges.firstElementChild!.cloneNode(true) as HTMLElement;
+        const hh = String(Math.floor(hora / 60)).padStart(2, '0');
+        const mm = String(hora % 60).padStart(2, '0');
+        li.querySelector('time')!.textContent = `${hh}:${mm}`;
+        li.children[1].textContent = nombres[n++ % nombres.length];
+        const estado = li.querySelector('.estado')!;
+        estado.className = estado.className.replace(/\b(ok|pop)\b/g, '').trim();
+        estado.textContent = 'pendiente';
+        li.classList.add('entra');
+        ges.firstElementChild!.remove();
+        ges.append(li);
+        hora = hora >= 19 * 60 ? 9 * 60 : hora + 45;
+      }
+      updateCount();
+    }, 1700));
+  }
+
+  // ---------- :03 el pedido recorre el flujo ----------
+  const flow = document.querySelector<HTMLElement>('[data-flow]')!;
+  const nodes = [...flow.querySelectorAll<HTMLElement>('.node')];
+  const log = document.querySelector<HTMLElement>('[data-log]')!;
+  const pasos = ['llegó el pedido #128', 'cargado en la planilla de ventas', 'stock: −2 medialunas', 'mail enviado al cliente'];
+  const setStep = (s: number) => {
+    flow.style.setProperty('--p', String(s / (nodes.length - 1)));
+    nodes.forEach((nd, i) => nd.classList.toggle('on', i <= s));
+    log.innerHTML = `<b>12:0${4 + Math.floor(s / 3)}</b> · ${pasos[s]}`;
+  };
+  if (reduce) {
+    setStep(nodes.length - 1);
+  } else {
+    whenVisible(flow, async () => {
+      while (true) {
+        for (let s = 0; s < nodes.length; s++) { setStep(s); await wait(1000); }
+        await wait(1400);
+        // volver al inicio sin animar el regreso del punto
+        flow.classList.add('sin-anim');
+        setStep(0);
+        void flow.offsetWidth; // fuerza al navegador a aplicar el cambio antes de reactivar la transición
+        flow.classList.remove('sin-anim');
+        await wait(600);
+      }
+    });
   }
 </script>

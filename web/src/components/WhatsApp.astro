@@ -1,0 +1,47 @@
+---
+// Botón flotante para escribirnos. Aparece después del hero y se esconde cuando llegás a Contacto
+// (ahí ya está el formulario).
+// El número está en src/data/contacto.ts. Si lo dejan vacío, el botón lleva al formulario de contacto.
+import { whatsapp as numero, whatsappHref } from '../data/contacto';
+const href = numero ? whatsappHref : '#contacto';
+const texto = numero ? 'WhatsApp' : 'Escribinos';
+---
+<a class="wa" href={href} data-wa {...(numero ? { target: '_blank', rel: 'noopener' } : {})}>
+  <span class="wa__icono mono" aria-hidden="true">:_</span>
+  <span class="wa__texto">{texto}</span>
+</a>
+
+<style>
+  .wa {
+    position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 45;
+    display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 20px 0 8px;
+    border-radius: 999px; background: var(--p-accent); color: var(--p-accent-ink); text-decoration: none;
+    font: 500 15px var(--font-display);
+    box-shadow: 0 12px 40px rgb(0 0 0 / .45);
+    /* escondido hasta que pasás el hero */
+    opacity: 0; transform: translateY(20px) scale(.9); pointer-events: none;
+    transition: opacity .4s, transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .3s;
+  }
+  .wa.visible { opacity: 1; transform: none; pointer-events: auto; }
+  .wa__icono { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--p-accent-ink); color: var(--p-accent); font-size: 13px; font-weight: 700; }
+  @media (hover: hover) { .wa:hover { box-shadow: 0 16px 50px color-mix(in oklab, var(--p-accent) 35%, transparent); } }
+  .wa:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 3px; }
+  /* en el celular, solo el ícono: no tapa el contenido */
+  @media (max-width: 639px) { .wa { padding: 0 8px; height: 52px; } .wa__texto { display: none; } .wa__icono { width: 36px; } }
+  @media (prefers-reduced-motion: reduce) { .wa { transition: opacity .2s; transform: none; } }
+</style>
+
+<script>
+  const wa = document.querySelector<HTMLElement>('[data-wa]');
+  const hero = document.querySelector('.hero');
+  const contacto = document.getElementById('contacto');
+  if (wa) {
+    // aria-label para el ícono solo (celular): el texto visible se esconde ahí
+    wa.setAttribute('aria-label', wa.textContent!.replace(':_', '').trim());
+    let pasoHero = !hero, enContacto = false;
+    const actualizar = () => wa.classList.toggle('visible', pasoHero && !enContacto);
+    if (hero) new IntersectionObserver(([e]) => { pasoHero = !e.isIntersecting; actualizar(); }, { threshold: 0.2 }).observe(hero);
+    if (contacto) new IntersectionObserver(([e]) => { enContacto = e.isIntersecting; actualizar(); }, { threshold: 0.05 }).observe(contacto);
+    actualizar();
+  }
+</script>

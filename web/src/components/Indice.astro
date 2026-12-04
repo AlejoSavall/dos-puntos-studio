@@ -1,0 +1,88 @@
+---
+// Índice lateral fijo (solo en pantallas de 1280px o más, donde sobra margen a la izquierda).
+// Marca en lima la sección que estás viendo. Aparece después del hero.
+// Va fuera de <main> a propósito: el kit le da una pantalla de alto a cada hijo de <main>.
+const secciones = [
+  { id: 'servicios', nombre: 'servicios' },
+  { id: 'proceso', nombre: 'proceso' },
+  { id: 'proyectos', nombre: 'proyectos' },
+  { id: 'nosotros', nombre: 'nosotros' },
+  { id: 'contacto', nombre: 'contacto' },
+];
+---
+<nav class="indice" aria-label="Secciones de la página" data-indice>
+  <ol>
+    {secciones.map((s, i) => (
+      <li><a href={`#${s.id}`} data-sec={s.id}><span class="n">:{String(i + 1).padStart(2, '0')}</span><span class="t">{s.nombre}</span></a></li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .indice { display: none; }
+  @media (min-width: 1280px) {
+    .indice {
+      display: block; position: fixed; left: 24px; top: 50%; z-index: 40;
+      transform: translate(-8px, -50%); opacity: 0; pointer-events: none;
+      transition: opacity .4s, transform .5s cubic-bezier(.2, .7, .2, 1);
+      --c: var(--p-ink); /* color de los textos: cambia a oscuro sobre la sección clara */
+    }
+    .indice.visible { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+    .indice.sobre-claro { --c: var(--p-bg); }
+  }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  /* padding: el área de clic es más grande que el texto (más fácil de apuntar) */
+  a { display: flex; align-items: center; gap: 12px; padding: 8px 0; text-decoration: none; font: 500 14px var(--font-mono); color: color-mix(in oklab, var(--c) 50%, transparent); transition: color .3s; }
+  .n { position: relative; padding-left: 22px; }
+  /* la rayita a la izquierda del número: crece en la sección activa */
+  .n::before { content: ''; position: absolute; left: 0; top: 50%; width: 12px; height: 2px; margin-top: -1px; background: currentColor; transition: width .4s cubic-bezier(.2, .7, .2, 1), background .3s; }
+  /* el nombre solo aparece al pasar el mouse (en la activa no: no hay margen y taparía el contenido) */
+  .t { opacity: 0; transform: translateX(-4px); transition: opacity .3s, transform .4s cubic-bezier(.2, .7, .2, 1); }
+  a:hover, a:focus-visible { color: var(--c); }
+  a:hover .t, a:focus-visible .t { opacity: 1; transform: none; }
+  /* el nombre flota al costado (position: absolute) sobre un fondito: así no ocupa lugar ni tapa
+     los clics del contenido mientras está oculto, y se lee aunque pase por encima de algo */
+  a { position: relative; }
+  .t { position: absolute; left: 100%; margin-left: 4px; white-space: nowrap; pointer-events: none; }
+  .t { padding: 4px 8px; border-radius: 6px; background: color-mix(in oklab, var(--p-bg) 85%, transparent); color: var(--p-ink); }
+  .indice.sobre-claro .t { background: color-mix(in oklab, var(--p-ink) 90%, transparent); color: var(--p-bg); }
+  a.activa { color: var(--c); }
+  a.activa .n { color: var(--p-accent); }
+  .indice.sobre-claro a.activa .n { color: var(--c); }
+  a.activa .n::before { width: 18px; background: var(--p-accent); }
+  .indice.sobre-claro a.activa .n::before { background: var(--c); }
+  @media (prefers-reduced-motion: reduce) { .indice, a, .t, .n::before { transition: none; } }
+</style>
+
+<script>
+  const indice = document.querySelector<HTMLElement>('[data-indice]');
+  if (indice) {
+    const links = [...indice.querySelectorAll<HTMLAnchorElement>('[data-sec]')];
+    const secciones = links.map((a) => document.getElementById(a.dataset.sec!)).filter(Boolean) as HTMLElement[];
+
+    // ¿El fondo de la sección es claro? Miramos su color de fondo real (no la clase: el footer
+    // tiene "ground-inverse" pero se ve oscuro). El navegador puede devolverlo de dos formas:
+    //  · oklab(0.12 …) / oklch(…): el primer número ya es la luminosidad, de 0 a 1
+    //  · rgb(14, 15, 19): calculamos el brillo con un promedio ponderado de R, G y B
+    const esClaro = (el: HTMLElement) => {
+      const color = getComputedStyle(el).backgroundColor;
+      const ok = color.match(/^okl(?:ab|ch)\(\s*([\d.]+)/);
+      if (ok) return Number(ok[1]) > 0.6;
+      const [r = 0, g = 0, b = 0] = (color.match(/[\d.]+/g) ?? []).map(Number);
+      return 0.299 * r + 0.587 * g + 0.114 * b > 150;
+    };
+
+    // Una sección es "la actual" cuando cruza la línea del medio de la pantalla:
+    // el rootMargin achica la zona de observación a una franja finita en el centro.
+    const io = new IntersectionObserver((entradas) => entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle('activa', a.dataset.sec === e.target.id));
+      indice.classList.toggle('sobre-claro', esClaro(e.target as HTMLElement));
+    }), { rootMargin: '-50% 0px -50% 0px' });
+    secciones.forEach((s) => io.observe(s));
+
+    // Se muestra recién cuando el hero quedó atrás
+    const hero = document.querySelector('.hero');
+    if (hero) new IntersectionObserver(([e]) => indice.classList.toggle('visible', !e.isIntersecting), { threshold: 0.15 }).observe(hero);
+  }
+</script>

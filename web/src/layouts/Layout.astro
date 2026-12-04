@@ -1,11 +1,21 @@
 ---
+// fuentes servidas desde la propia web (antes venían de Google Fonts, que recibía la IP de cada visita)
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
 import '../styles/global.css';
-interface Props { title?: string; description?: string; ogImage?: string }
+interface Props { title?: string; description?: string; ogImage?: string; noindex?: boolean }
 const {
   title = ': Studio: software a medida para negocios de San Juan',
   description = 'Dos Puntos Studio hace webs, sistemas de gestión y automatizaciones a medida. Somos Alejo y Mia, desde San Juan, Argentina.',
-  ogImage = '/share.jpg',
+  ogImage = '/og.png', // generada con: npm run og (scripts/generar-og.mjs)
+  noindex = false, // para páginas que no tienen que aparecer en Google (gracias, 404)
 } = Astro.props;
+// site sale de astro.config (en Netlify, la URL real del sitio)
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImageUrl = Astro.site ? new URL(ogImage, Astro.site).href : ogImage;
 ---
 <!doctype html>
 <html lang="es" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
@@ -17,16 +27,15 @@ const {
 <meta property="og:type" content="website">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:image" content={ogImage}>
+<meta property="og:image" content={ogImageUrl}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0e0f13">
-<!-- <link rel="canonical" href="https://[dominio de : Studio]/"> cuando tengan dominio -->
+{canonical && <link rel="canonical" href={canonical}>}
+{canonical && <meta property="og:url" content={canonical}>}
+{noindex && <meta name="robots" content="noindex">}
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
@@ -48,13 +57,13 @@ const {
 <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="/assets/moments/moments.js">
 <link rel="modulepreload" href="/assets/moments/lib.js">
-<link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
 </head>
 <body>
 <!-- tipo: service (site-kind other), con la paleta propia de la marca (terminal oscura)
      reparto: hero split, nav nav-centre, cierre close-type, footer footer-dark, ritmo space, botones solid,
-     marca: el logo propio :studio_ (reemplaza arc); momento: pinned-chapters en #proceso -->
+     marca: el logo propio :studio_ (reemplaza arc); servicios: bento vivo; proceso: cartas apiladas -->
 <slot />
+<script>import '../scripts/efectos.ts';</script>
 <script type="module" src="/assets/system.js" is:inline></script>
 <script type="module" src="/assets/motion/motion.js" is:inline></script>
 <script type="module" src="/assets/layout/layout.js" is:inline></script>

@@ -2,7 +2,7 @@
 
 Estudio de software a medida de dos personas en San Juan, Argentina: **Alejo y Mia**, estudiantes de la
 Licenciatura en Ciencias de la Computación (FCEFyN). Servicios: webs y landings, sistemas de gestión,
-automatizaciones. Contacto: dospuntostudio.dev@gmail.com (WhatsApp todavía no).
+automatizaciones. Contacto: dospuntostudio.dev@gmail.com y WhatsApp 264 557-9898 (datos en `web/src/data/contacto.ts`).
 
 Hablales en español rioplatense, de vos.
 
@@ -17,6 +17,10 @@ Hablales en español rioplatense, de vos.
 - `web/`: primera versión de la landing que armó Claude (Astro + Tailwind con el kit de Taste Skill).
   Hero con terminal y cinta, servicios con scroll fijo, proceso en 4 pasos (pinned-chapters), proyectos y
   reseñas desde colecciones (`web/src/content/`), nosotros, contacto. Sirve como **referencia**.
+- `web-v2/`: copia de `web/` para probar mejoras sin tocar la página final (transiciones entre páginas,
+  grano, terminal interactiva, índice lateral, título de pestaña, botón flotante, radar en Contacto,
+  imagen OG generada con `npm run og`). Corre en el puerto 4322. **`web/` es la página final: no tocarla
+  al trabajar en la v2.**
 - `DIRECCION.md`: la dirección de diseño definida con Taste Skill.
 - `.claude/skills/`: las skills de diseño (Taste, Impeccable, las de Emil Kowalski) para que estén en
   cualquier máquina o sesión en la nube.

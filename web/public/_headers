@@ -1,0 +1,17 @@
+# Headers de seguridad que Netlify agrega a todas las respuestas.
+# - HSTS: el navegador recuerda usar siempre HTTPS.
+# - nosniff: no adivina tipos de archivo (evita que un .txt se ejecute como script).
+# - frame-ancestors / X-Frame-Options: nadie puede meter el sitio en un iframe (clickjacking).
+# - Referrer-Policy: a otros sitios solo les llega el dominio, no la página exacta.
+# - Permissions-Policy: el sitio no usa cámara, micrófono ni ubicación, así que se apagan.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# fuentes, imágenes y scripts con hash en el nombre: se pueden guardar en caché un año
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

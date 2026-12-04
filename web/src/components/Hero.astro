@@ -1,29 +1,43 @@
 ---
-// hero split (repartido por deal.mjs) + la cinta de servicios al pie
+import BotonHablemos from './BotonHablemos.astro';
+// hero split + la cinta de servicios al pie.
+// El titular entra palabra por palabra con el kit (data-enter). Lo nuestro:
+// · fondo con grilla de puntos y un brillo lima que sigue al mouse
+// · la terminal se escribe sola (cada línea tiene su texto en data-t)
 const servicios = ['Webs y landings', 'Sistemas de gestión', 'Automatizaciones', 'Desde San Juan, Argentina'];
 const cinta = [...servicios, ...servicios, ...servicios, ...servicios];
+// [etiqueta, valor] de cada fila de la terminal
+const filas = [
+  ['negocio', 'el tuyo'],
+  ['necesita', 'turnos online y avisos por mail'],
+  ['equipo', 'Alejo y Mia'],
+  ['desde', 'San Juan, Argentina'],
+];
 ---
-<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+<section class="hero hero--split" data-enter data-hero aria-labelledby="hero-h">
+  <div class="hero__glow" data-glow aria-hidden="true"></div>
   <div class="wrap"><div class="hero-text grid hero__grid">
     <div class="hero__text span-5">
       <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>2 personas en San Juan, Argentina</p>
       <h1 id="hero-h">Software a medida para negocios de San Juan</h1>
       <p class="hero__lead">Hacemos webs, sistemas de gestión y automatizaciones para tu negocio. Somos dos, así que hablás siempre con quienes escriben el código.</p>
       <div class="btn-row">
-        <a class="btn btn--primary" href="#contacto">Contanos tu proyecto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <BotonHablemos href="#contacto">Contanos tu proyecto<svg slot="icono" class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></BotonHablemos>
         <a class="btn btn--secondary" href="#servicios">Ver los servicios</a>
       </div>
     </div>
     <div class="hero__media span-6 start-7" role="img" aria-label="Una terminal con el logo :studio_ y la ficha de un proyecto nuevo: qué necesita el negocio, quiénes lo hacen y cómo se entrega">
-      <div class="term" aria-hidden="true">
+      <!-- Sin JavaScript (o con "reducir movimiento") se ve todo escrito. El script vacía cada [data-t]
+           y lo vuelve a escribir letra por letra. -->
+      <div class="term" aria-hidden="true" data-term>
         <div class="term__bar"><i></i><i></i><i></i><span>~/proyectos/nuevo</span></div>
         <div class="term__body">
-          <p class="logo term__logo"><span class="c">:</span>studio<span class="c caret">_</span></p>
-          <p class="term__row"><b>negocio</b><span>el tuyo</span></p>
-          <p class="term__row"><b>necesita</b><span>turnos online y avisos por mail</span></p>
-          <p class="term__row"><b>equipo</b><span>Alejo y Mia</span></p>
-          <p class="term__row"><b>desde</b><span>San Juan, Argentina</span></p>
-          <p class="term__prompt">$ contanos qué necesitás<span class="caret">_</span></p>
+          <p class="term__cmd"><span class="g">$</span> <span data-t=":studio nuevo-proyecto">:studio nuevo-proyecto</span></p>
+          <p class="logo term__logo" data-logo><span class="c">:</span>studio<span class="c caret">_</span></p>
+          {filas.map(([k, v]) => (
+            <p class="term__row"><b data-t={k}>{k}</b><span data-t={v}>{v}</span></p>
+          ))}
+          <p class="term__prompt" data-last><span class="l">✓</span> <span data-t="listo para arrancar">listo para arrancar</span><span class="caret">_</span></p>
         </div>
       </div>
     </div>
@@ -40,7 +54,83 @@ const cinta = [...servicios, ...servicios, ...servicios, ...servicios];
   </div>
 </section>
 
+<style>
+  /* grilla de puntos que se desvanece hacia los bordes */
+  /* overflow: clip → el brillo (720px) no se sale del hero; sin esto, en el celular ensancha la página */
+  .hero { isolation: isolate; overflow: clip; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    background-image: radial-gradient(color-mix(in oklab, var(--p-ink) 14%, transparent) 1px, transparent 1.4px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 30%, transparent 100%);
+            mask-image: radial-gradient(ellipse 70% 65% at 50% 45%, #000 30%, transparent 100%);
+  }
+  /* brillo lima: el script mueve --gx / --gy */
+  .hero__glow {
+    position: absolute; z-index: -1; left: 0; top: 0; width: 720px; height: 720px; margin: -360px 0 0 -360px;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, color-mix(in oklab, var(--p-accent) 13%, transparent), transparent 62%);
+    transform: translate(var(--gx, 70vw), var(--gy, 40vh));
+  }
+  .term__cmd { margin: 0; color: var(--ink); }
+  .term__cmd .g { color: var(--muted); }
+  .term__prompt .l { color: var(--p-accent); }
+  /* el logo aparece después del primer comando */
+  [data-term].escribiendo .term__logo:not(.on) { opacity: 0; transform: translateY(10px) scale(.96); }
+  .term__logo { transition: opacity .6s, transform .8s cubic-bezier(.2, .7, .2, 1); }
+  /* el cursor de "escribiendo" */
+  :global(.t-cursor)::after { content: '▍'; color: var(--p-accent); animation: caret 1s steps(1) infinite; }
+  [data-term].escribiendo .term__prompt .caret { display: none; }
+</style>
+
 <script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  // ---------- la terminal se escribe sola ----------
+  const term = document.querySelector<HTMLElement>('[data-term]');
+  if (term && !reduce) {
+    const piezas = [...term.querySelectorAll<HTMLElement>('[data-t]')];
+    const logo = term.querySelector<HTMLElement>('[data-logo]')!;
+    term.classList.add('escribiendo');
+    piezas.forEach((p) => (p.textContent = ''));
+    (async () => {
+      await wait(1100); // esperamos a que termine la entrada del titular
+      for (const [i, p] of piezas.entries()) {
+        const txt = p.dataset.t!;
+        p.classList.add('t-cursor');
+        for (let c = 1; c <= txt.length; c++) { p.textContent = txt.slice(0, c); await wait(i === 0 ? 55 : 22); }
+        p.classList.remove('t-cursor');
+        // después del primer comando aparece el logo grande
+        if (i === 0) { await wait(250); logo.classList.add('on'); await wait(450); }
+        await wait(p.matches('b') ? 40 : 140);
+      }
+      term.classList.remove('escribiendo');
+    })();
+  }
+
+  // ---------- brillo que sigue al mouse ----------
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const glow = hero?.querySelector<HTMLElement>('[data-glow]');
+  if (hero && glow && fino && !reduce) {
+    let mx = hero.clientWidth * 0.7, my = hero.clientHeight * 0.4, x = mx, y = my;
+    let raf = 0;
+    const loop = () => {
+      // "lerp": cada cuadro recorre el 8% de lo que falta, por eso se mueve con inercia
+      x += (mx - x) * 0.08; y += (my - y) * 0.08;
+      glow.style.setProperty('--gx', `${x}px`);
+      glow.style.setProperty('--gy', `${y}px`);
+      raf = Math.abs(mx - x) + Math.abs(my - y) > 0.5 ? requestAnimationFrame(loop) : 0;
+    };
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      mx = e.clientX - r.left; my = e.clientY - r.top;
+      if (!raf) raf = requestAnimationFrame(loop);
+    });
+  }
+
+  // ---------- la cinta: botón de pausa ----------
   const cinta = document.querySelector<HTMLElement>('[data-cinta]');
   const btn = cinta?.querySelector<HTMLButtonElement>('.cinta__pause');
   btn?.addEventListener('click', () => {

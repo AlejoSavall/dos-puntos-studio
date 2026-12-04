@@ -22,6 +22,44 @@
 .mono { font-family: var(--font-mono); }
 .t-label.mono { letter-spacing: 0; }
 
+/* ---------- transiciones entre páginas (View Transitions nativas, sin JavaScript) ----------
+   Al ir de una página a otra del sitio, el navegador funde una en la otra. Los elementos con el mismo
+   view-transition-name en las dos páginas (la captura de un proyecto y su portada) "vuelan" de un lugar
+   al otro. Funciona en Chrome, Edge y Safari; en Firefox la navegación es la de siempre. */
+@view-transition { navigation: auto; }
+.nav { view-transition-name: nav; }           /* el nav se queda quieto, no se funde */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* ---------- grano sobre todo el sitio ----------
+   Ruido de un SVG (feTurbulence) al 4%: el negro plano pasa a sentirse "impreso". pointer-events: none
+   para que no tape clics. */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- scroll suave: lo que Lenis pide en su documentación ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* ---------- barra de progreso (en el nav) ---------- */
+.progreso { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--p-accent); transform-origin: left; transform: scaleX(0); pointer-events: none; }
+
+/* ---------- botones lima: un brillo al pasar el mouse (el de "Contanos tu proyecto" está en BotonHablemos.astro) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary { transition: background-color .2s, box-shadow .35s; }
+  .btn--primary:hover { box-shadow: 0 10px 36px color-mix(in oklab, var(--p-accent) 28%, transparent); }
+}
+
+/* ---------- títulos que se revelan (src/scripts/efectos.ts) ---------- */
+/* padding-bottom: lugar para las letras con "cola" (g, j, p, y) sin que el overflow las corte */
+.rv-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .16em; margin-bottom: -.16em; }
+.rv-i { display: inline-block; transform: translateY(105%); transition: transform 1s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--n) * 55ms); }
+.rv-in .rv-i { transform: none; }
+
 /* ---------- hero: la terminal ---------- */
 .term { position: absolute; inset: 0; display: flex; flex-direction: column; font-family: var(--font-mono); font-size: 15px; line-height: 1.7; color: var(--ink); }
 .term__bar { display: flex; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 10%, transparent); color: var(--muted); font-size: 13px; }
@@ -62,31 +100,19 @@
   .hero { --hpadb: 88px; }
   .hero--split .hero__media { min-height: 160px; }
   .term__logo { font-size: 40px; margin-bottom: 8px; }
-  .term__row:nth-of-type(n+3) { display: none; }
+  /* en el celular, de la ficha solo queda la primera fila (los <p> son: comando, logo, filas…) */
+  .term__row:nth-of-type(n+4) { display: none; }
   .term__prompt { margin-top: 8px; }
   .cinta { height: 48px; } .cinta__track span { font-size: 15px; }
 }
 
-/* ---------- ventanas (servicios) ---------- */
-.win { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; }
+/* ---------- ventanas (las usan los pasos de Proceso) ---------- */
 .win__bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 10%, transparent); font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
 .win__bar i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in oklab, var(--p-ink) 18%, transparent); }
 .win__bar span { margin-left: 8px; padding: 4px 12px; border-radius: 999px; background: color-mix(in oklab, var(--p-ink) 7%, transparent); }
 .win__body { flex: 1; padding: 32px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
-.sk { border-radius: 8px; background: color-mix(in oklab, var(--p-ink) 9%, transparent); }
-.sk--lima { background: var(--p-accent); }
-.tabla { font-family: var(--font-mono); font-size: 14px; width: 100%; border-collapse: collapse; }
-.tabla th { text-align: left; font-weight: 400; color: var(--muted); padding: 10px 0; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent); }
-.tabla td { padding: 12px 0; border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 8%, transparent); }
+/* chip: las tecnologías en la página de cada proyecto */
 .chip { font-family: var(--font-mono); font-size: 12px; padding: 3px 10px; border-radius: 999px; background: color-mix(in oklab, var(--p-ink) 9%, transparent); color: var(--ink); }
-.chip--ok { background: var(--p-accent); color: var(--p-accent-ink); }
-.flujo { display: grid; gap: 12px; font-family: var(--font-mono); font-size: 15px; }
-.flujo div { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent); }
-.flujo div::before { content: ":"; color: var(--p-accent); font-weight: 700; }
-.flujo .fin { background: var(--p-accent); color: var(--p-accent-ink); border-color: transparent; }
-.flujo .fin::before { color: var(--p-accent-ink); }
-.flujo small { margin-left: auto; color: var(--muted); font-size: 12px; }
-.flujo .fin small { color: var(--p-accent-ink); }
 
 /* ---------- cómo trabajamos: las ventanas de cada paso ---------- */
 .paso { width: 100%; height: 100%; background: var(--surface); border-radius: var(--r-lg); display: flex; flex-direction: column; overflow: hidden; }
@@ -103,12 +129,6 @@
 .consola .g { color: var(--muted); }
 .consola .l { color: var(--p-accent); }
 
-/* ---------- somos dos ---------- */
-.persona { aspect-ratio: 4 / 5; border-radius: var(--r-lg); background: var(--surface); display: grid; place-items: center; overflow: hidden; }
-.persona .logo { font-size: clamp(36px, 3.6vw, 56px); }
-.persona .caret { animation-play-state: paused; opacity: 0; }
-a.tile:hover .persona .caret, .tile:hover .persona .caret { opacity: 1; animation-play-state: running; }
-
 /* ---------- contacto ---------- */
 .contacto { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .contacto__texto { grid-column: 1 / span 5; }
@@ -122,56 +142,25 @@ a.tile:hover .persona .caret, .tile:hover .persona .caret { opacity: 1; animatio
 .footer--dark .logo { font-size: 48px; }
 @media (max-width: 639px) { .footer--dark .logo { font-size: 30px; } }
 
-/* cómo trabajamos en el celular: cada ventana con la misma altura, así los cuatro pasos entran en dos pantallas */
+/* cómo trabajamos en el celular: ventanas más compactas */
 @media (max-width: 639px) {
-  .mo-pc__visual .paso { height: 188px; }
   .paso .win__body { padding: 16px; gap: 8px; justify-content: flex-start; }
   .paso .burbuja { font-size: 14px; padding: 8px 12px; }
   .paso .doc { font-size: 12px; line-height: 1.8; }
   .paso .consola { font-size: 13px; line-height: 1.7; }
 }
 
-/* nosotros: texto en 4 columnas y dos retratos de 4, todos de la misma altura */
-#nosotros .grid { align-items: stretch; }
-#nosotros .nosotros__texto { display: flex; flex-direction: column; }
 
 /* nav: a 320–380px no entra el botón; el hero lo muestra justo abajo y el menú lo repite */
 @media (max-width: 359px) { .nav:not(.is-open) .nav__actions { display: none; } .nav:not(.is-open) .nav__toggle { margin-left: auto; } }
 
-/* en reposo (celular) el momento mide lo que su contenido: lo llevamos a dos pantallas justas */
-@media (max-width: 639px) { main > section#proceso[data-moment]:not(.is-live) { min-height: calc(2 * 100vh); min-height: calc(2 * 100lvh); } }
-
-/* ---------- servicios con scroll fijo ---------- */
-.sv__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 48px; }
-.sv__list > li { min-width: 0; }
-.sv__win { max-width: 100%; }
-.sv__name { appearance: none; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: default; display: flex; align-items: baseline; gap: 16px; font-family: var(--font-display); font-weight: 500; font-size: clamp(24px, 2.2vw, 34px); line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); }
-.sv__num { font-size: 14px; letter-spacing: 0; color: var(--p-accent); }
-.sv__desc { margin: 12px 0 0; max-width: 46ch; color: var(--ink); font-size: var(--t-lead); line-height: 1.5; }
-.sv__win { margin-top: 24px; height: 340px; }
-.sv__cards { margin-top: auto; } .sv__cards .sk { height: 72px; }
-.sv__progress, .sv__frame { display: none; }
-main > section.sv:not(.is-live) { height: auto; min-height: 100vh; min-height: 100svh; }
-@media (max-width: 639px) { .sv__win { height: 280px; } .sv__win .win__body { padding: 20px; } .sv__win .tabla { font-size: 12px; } .sv__win .flujo { font-size: 13px; } .sv__cards .sk { height: 48px; } }
-
-/* en vivo (escritorio): la sección mide 3 pantallas y el escenario queda fijo */
-main > section.sv.is-live { height: 300vh; height: 300svh; padding: 0; }
-.sv.is-live > .sv__grid { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; padding-top: var(--padt); padding-bottom: calc(var(--padb) + var(--bar, 0px)); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
-.sv.is-live .sv__text { grid-column: 1 / span 5; display: flex; flex-direction: column; min-height: 0; }
-.sv.is-live .sv__list { gap: 28px; }
-.sv.is-live .sv__name { cursor: pointer; color: var(--muted); transition: color .45s ease; }
-.sv.is-live .sv__name:hover { color: color-mix(in oklab, var(--p-ink) 75%, var(--p-muted)); }
-.sv.is-live .sv__item.is-on .sv__name { color: var(--ink); }
-.sv.is-live .sv__num { color: var(--muted); transition: color .45s ease; }
-.sv.is-live .sv__item.is-on .sv__num { color: var(--p-accent); }
-.sv.is-live .sv__desc { max-height: 0; opacity: 0; margin-top: 0; overflow: hidden; transition: max-height .5s cubic-bezier(.2,.7,.2,1), opacity .4s ease, margin-top .5s ease; }
-.sv.is-live .sv__item.is-on .sv__desc { max-height: 140px; opacity: 1; margin-top: 12px; }
-.sv.is-live .sv__progress { display: block; margin-top: auto; height: 2px; border-radius: 2px; background: color-mix(in oklab, var(--p-ink) 12%, transparent); overflow: hidden; }
-.sv.is-live .sv__progress i { display: block; height: 100%; background: var(--p-accent); transform-origin: left; transform: scaleX(0); }
-.sv.is-live .sv__frame { display: block; grid-column: 7 / -1; position: relative; }
-.sv.is-live .sv__frame .sv__win { position: absolute; inset: 0; height: auto; margin: 0; opacity: 0; transform: translateY(40px) scale(.96); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-.sv.is-live .sv__frame .sv__win.is-past { transform: translateY(-40px) scale(.96); }
-.sv.is-live .sv__frame .sv__win.is-on { opacity: 1; transform: none; }
+/* servicios (bento) y proceso (cartas apiladas) miden lo que su contenido, no una pantalla fija:
+   el kit le da a cada sección height: 100vh y acá necesitamos más lugar (y lugar para scrollear las cartas) */
+main > section:is(#servicios, #proceso, #proyectos, #nosotros) { height: auto; min-height: 100vh; min-height: 100svh; }
+main > section:is(#servicios, #proceso, #proyectos, #nosotros) > .wrap { height: auto; }
+/* el footer también: con la marca gigante ya no entra en una pantalla justa */
+footer.closing#contacto { height: auto; min-height: 100vh; min-height: 100svh; }
+footer.closing#contacto > .wrap { height: auto; }
 
 /* scroll suave al tocar un link de sección (el kit lo deja en auto); sin animación con "reducir movimiento" */
 html:root { scroll-behavior: smooth; }
@@ -189,13 +178,6 @@ html:root { scroll-behavior: smooth; }
 .pcard__titulo { margin: 8px 0 0; font-size: var(--t-card, 20px); font-weight: 500; line-height: 1.3; }
 .pcard__resumen { margin: 8px 0 0; color: var(--muted); max-width: 52ch; }
 
-/* proyectos en la portada */
-#proyectos .grid { align-items: start; }
-.proy-home__texto .link { display: inline-block; margin-top: 8px; }
-.proy-home__cards { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.proy-home[data-cantidad="1"] .proy-home__cards { grid-template-columns: 1fr; }
-.proy-home[data-cantidad="3"] .proy-home__cards > :first-child { grid-column: 1 / -1; }
-@media (max-width: 1023px) { .proy-home__cards { grid-template-columns: 1fr; } }
 
 /* catálogo /proyectos */
 main > section.catalogo, main > article.caso { height: auto; min-height: 100vh; min-height: 100svh; }
@@ -252,6 +234,4 @@ main > section#resenas { height: auto; min-height: 100vh; min-height: 100svh; }
 .win__body > * { flex-shrink: 0; }
 
 /* ajustes del gate */
-.sv__name:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; border-radius: 4px; transition: none; }
-@media (max-width: 639px) { .flujo div { padding: 12px 14px; } .flujo small { display: none; } }
 @media (max-width: 400px) { #proyectos .pcard__resumen { display: none; } }
