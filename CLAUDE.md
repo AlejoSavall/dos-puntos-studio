@@ -1,6 +1,6 @@
 # : Studio (Dos Puntos Studio)
 
-Estudio de software a medida de dos personas en San Juan, Argentina: **Alejo y Balta**, estudiantes de la
+Estudio de software a medida de dos personas en San Juan, Argentina: **Alejo y Balta** (Baltazar Vivares), estudiantes de la
 Licenciatura en Ciencias de la Computación (FCEFyN). Servicios: webs y landings, sistemas de gestión,
 automatizaciones. Contacto: dospuntostudio.dev@gmail.com (WhatsApp todavía no).
 
