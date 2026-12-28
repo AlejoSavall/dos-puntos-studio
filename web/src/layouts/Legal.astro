@@ -1,0 +1,53 @@
+---
+// Layout para las páginas legales escritas en Markdown (src/pages/privacidad.md, terminos.md).
+// El .md pone el texto; acá va el marco: nav, un ancho cómodo de lectura y el footer.
+import Layout from './Layout.astro';
+import Nav from '../components/Nav.astro';
+import Contacto from '../components/Contacto.astro';
+
+interface Props {
+  frontmatter: { title: string; description: string; etiqueta: string; actualizado: string };
+}
+const { title, description, etiqueta, actualizado } = Astro.props.frontmatter;
+---
+<Layout title={`${title} · : Studio`} description={description}>
+  <Nav />
+  <main id="top">
+    <article class="section legal" aria-labelledby="legal-h">
+      <div class="wrap">
+        <header class="legal__head">
+          <p class="t-label mono muted">: {etiqueta}</p>
+          <h1 id="legal-h">{title}</h1>
+          <p class="t-small muted mono">Última actualización: {actualizado}</p>
+        </header>
+        <div class="legal__texto">
+          <slot />
+        </div>
+      </div>
+    </article>
+  </main>
+  <Contacto />
+</Layout>
+
+<style>
+  /* system.css le da a cada `main > .section` el alto exacto de una pantalla (desde 1280px): el texto legal
+     mide varias, así que se desbordaba y quedaba debajo del footer. Acá la sección crece con su contenido. */
+  main > .legal { height: auto; min-height: 100svh; padding-top: calc(var(--section) + 64px); }
+  main > .legal > .wrap { height: auto; }
+  .legal__head { max-width: 65ch; margin-bottom: clamp(32px, 5vw, 56px); }
+  .legal__head h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; letter-spacing: var(--display-tracking); margin: 12px 0 16px; }
+
+  /* el texto viene del Markdown: hay que llegar a sus etiquetas con :global */
+  .legal__texto { max-width: 65ch; font-size: 1.0625rem; line-height: 1.7; color: var(--ink); }
+  .legal__texto :global(h2) { font-size: 1.375rem; font-weight: 500; letter-spacing: -0.02em; margin: 2.5em 0 .6em; }
+  .legal__texto :global(h2)::before { content: ':'; color: var(--p-accent); font-family: var(--font-mono); margin-right: .35em; }
+  .legal__texto :global(p), .legal__texto :global(ul) { margin: 0 0 1em; }
+  .legal__texto :global(ul) { padding-left: 1.2em; list-style: disc; }
+  .legal__texto :global(li) { margin-bottom: .4em; }
+  .legal__texto :global(li)::marker { color: var(--p-accent); }
+  .legal__texto :global(strong) { font-weight: 500; color: var(--ink); }
+  .legal__texto :global(a) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--p-accent); text-underline-offset: 3px; }
+  .legal__texto :global(a:hover) { text-decoration-thickness: 2px; }
+  .legal__texto :global(blockquote) { margin: 1.5em 0; padding: 16px 20px; border-left: 2px solid var(--p-accent); background: var(--p-surface); color: var(--muted); font-size: .9375rem; }
+  .legal__texto :global(blockquote p) { margin: 0; }
+</style>

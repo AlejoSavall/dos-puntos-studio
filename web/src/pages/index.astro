@@ -1,23 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
+import Indice from '../components/Indice.astro';
 import Hero from '../components/Hero.astro';
 import Servicios from '../components/Servicios.astro';
 import Proceso from '../components/Proceso.astro';
+import Tecnologias from '../components/Tecnologias.astro';
 import Proyectos from '../components/Proyectos.astro';
 import Resenas from '../components/Resenas.astro';
 import Nosotros from '../components/Nosotros.astro';
 import Contacto from '../components/Contacto.astro';
+import WhatsApp from '../components/WhatsApp.astro';
 ---
 <Layout>
   <Nav />
+  <Indice />
   <main id="top">
     <Hero />
     <Servicios />
     <Proceso />
+    <Tecnologias />
     <Proyectos />
     <Resenas />
     <Nosotros />
   </main>
   <Contacto />
+  <WhatsApp />
 </Layout>

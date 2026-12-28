@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servicios · prototipos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PROTOTIPO para visualizar ideas de la sección Servicios.
+   No es código final: sirve para ver el movimiento y copiar
+   conceptos. Tres opciones: A (bento vivo), B (índice), C (cartas).
+   ========================================================= */
+
+:root {
+  --bg: #0E0F13;
+  --ink: #F2F1EC;
+  --lima: #C6F432;
+  --sup: #1B1D24;
+  --sup2: #23262F;
+  --muted: #9A9FA8;
+  --line: rgba(242, 241, 236, .08);
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --sans: 'Space Grotesk', system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.lima { color: var(--lima); }
+.mono { font-family: var(--mono); }
+
+/* --- barra del prototipo (no es parte del diseño) --- */
+.pnav { position: sticky; top: 0; z-index: 50; background: rgba(14, 15, 19, .8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.pnav .wrap { display: flex; gap: 20px; align-items: center; height: 52px; font: 13px var(--mono); overflow-x: auto; white-space: nowrap; }
+.pnav a { color: var(--muted); text-decoration: none; }
+.pnav a:hover { color: var(--ink); }
+.pnav b { color: var(--ink); font-weight: 500; }
+
+section.op { padding: clamp(80px, 12vw, 150px) 0; border-bottom: 1px solid var(--line); }
+.tag { font: 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tag i { font-style: normal; color: var(--lima); }
+.why { color: var(--muted); max-width: 56ch; margin: 8px 0 0; font-size: 15px; }
+h2 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); line-height: 1; letter-spacing: -.035em; font-weight: 600; margin: 48px 0 12px; }
+.sub { color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); margin: 0; max-width: 48ch; }
+
+/* =========================================================
+   A · BENTO VIVO
+   Grilla de tarjetas donde cada una "hace" su servicio en loop.
+   ========================================================= */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 56px; }
+.card {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--sup); border: 1px solid var(--line); border-radius: 22px;
+  padding: clamp(22px, 2.6vw, 32px);
+  transition: border-color .4s, transform .5s var(--ease);
+}
+/* luz que sigue al mouse: JS actualiza --x y --y */
+.card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgba(198, 244, 50, .09), transparent 45%);
+}
+.card:hover { border-color: rgba(198, 244, 50, .25); }
+.card:hover::before { opacity: 1; }
+.card--web { grid-column: span 3; grid-row: span 2; display: flex; flex-direction: column; }
+.card--ges, .card--auto { grid-column: span 3; }
+.card--cta {
+  grid-column: span 6; background: var(--lima); color: var(--bg); border: 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; text-decoration: none;
+}
+.card--cta strong { font-size: clamp(1.2rem, 2.2vw, 1.6rem); letter-spacing: -.02em; font-weight: 600; }
+.card--cta .arrow { font: 500 1.6rem var(--mono); transition: transform .4s var(--ease); }
+.card--cta:hover .arrow { transform: translateX(8px); }
+.num { font: 500 13px var(--mono); color: var(--lima); }
+.card h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -.025em; font-weight: 600; margin: 10px 0 6px; }
+.card p { color: var(--muted); margin: 0; max-width: 40ch; line-height: 1.5; }
+
+/* mini navegador que se construye solo */
+.mb { margin-top: 28px; flex: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-height: 300px; }
+.mb-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.mb-bar i { width: 8px; height: 8px; border-radius: 50%; background: #2A2D36; }
+.mb-bar span { margin-left: 10px; font: 11px var(--mono); color: var(--muted); }
+.mb-body { padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.mb-title { font-size: clamp(1.3rem, 2.3vw, 1.9rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; min-height: 2.1em; }
+.mb-title::after { content: '_'; color: var(--lima); animation: blink 1s steps(1) infinite; }
+.sk { height: 9px; border-radius: 5px; background: #272A33; }
+.mb-btn { align-self: flex-start; background: var(--lima); color: var(--bg); font: 500 12px var(--mono); padding: 9px 14px; border-radius: 8px; margin-top: 6px; }
+.mb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; min-height: 90px; padding-top: 14px; }
+.mb-grid div { border-radius: 8px; background: #1F2229; border: 1px solid var(--line); }
+/* antes de armarse se ve como boceto (casi transparente); con .built cada pieza
+   aparece con un retraso distinto (--d) */
+.rv { opacity: .12; transform: translateY(10px); transition: opacity .3s, transform .3s; }
+.mb.built .rv { opacity: 1; transform: none; transition: opacity .5s, transform .7s var(--ease); transition-delay: calc(var(--d) * 110ms); }
+
+/* turnos que se confirman solos */
+.ges { margin-top: 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 6px 0; }
+.ges-head { display: flex; justify-content: space-between; padding: 8px 16px 10px; font: 11px var(--mono); color: var(--muted); border-bottom: 1px solid var(--line); }
+.ges-head b { color: var(--ink); font-weight: 500; }
+.ges-list { list-style: none; margin: 0; padding: 0; height: 168px; overflow: hidden; }
+.ges-list li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 10px; height: 42px; padding: 0 16px; font-size: 14px; border-bottom: 1px solid var(--line); }
+.ges-list li.enter { animation: rowIn .6s var(--ease); }
+.ges-list time { font: 12px var(--mono); color: var(--muted); }
+.chip { font: 11px var(--mono); padding: 3px 8px; border-radius: 99px; border: 1px solid #3A3E48; color: var(--muted); transition: all .35s; }
+.chip.ok { background: rgba(198, 244, 50, .12); border-color: transparent; color: var(--lima); }
+.chip.flash { animation: pop .5s var(--ease); }
+
+/* flujo con un punto que viaja */
+.flow { position: relative; display: flex; margin-top: 30px; }
+.flow-track { position: absolute; left: 12.5%; right: 12.5%; top: 18px; height: 2px; background: #2A2D36; }
+.flow-fill { position: absolute; inset: 0; background: var(--lima); transform-origin: left; transform: scaleX(var(--p, 0)); transition: transform .8s var(--ease); }
+.flow-dot { position: absolute; top: 50%; left: calc(var(--p, 0) * 100%); width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 0 6px rgba(198, 244, 50, .18), 0 0 24px rgba(198, 244, 50, .6); transition: left .8s var(--ease); }
+.flow.no-anim .flow-fill, .flow.no-anim .flow-dot { transition: none; }
+.node { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; }
+.node span { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); border: 1px solid #3A3E48; font: 12px var(--mono); color: var(--muted); transition: all .4s; }
+.node small { font: 11px var(--mono); color: var(--muted); transition: color .4s; }
+.node.on span { border-color: var(--lima); color: var(--bg); background: var(--lima); }
+.node.on small { color: var(--ink); }
+.log { margin-top: 22px; font: 12px var(--mono); color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.log b { color: var(--lima); font-weight: 400; }
+
+@media (max-width: 860px) {
+  .bento > * { grid-column: 1 / -1 !important; grid-row: auto !important; }
+  .card--cta { flex-direction: column; align-items: flex-start; }
+}
+
+/* =========================================================
+   B · ÍNDICE EDITORIAL
+   Filas tipográficas enormes + una vista previa que sigue al cursor.
+   ========================================================= */
+.idx { margin-top: 56px; border-bottom: 1px solid var(--line); }
+.idx-row { border-top: 1px solid var(--line); }
+.idx-head {
+  width: 100%; background: none; border: 0; color: inherit; cursor: pointer; text-align: left;
+  display: grid; grid-template-columns: clamp(48px, 8vw, 110px) 1fr auto; align-items: baseline;
+  padding: clamp(22px, 3vw, 34px) 0; font: inherit;
+}
+.idx-head .num { font-size: 14px; color: var(--muted); transition: color .3s; }
+.idx-title { font-size: clamp(2.3rem, 7.4vw, 6.4rem); font-weight: 600; letter-spacing: -.045em; line-height: .95; transition: transform .6s var(--ease), color .4s; }
+.idx-plus { font: 400 clamp(1.4rem, 3vw, 2rem) var(--mono); color: var(--muted); transition: transform .5s var(--ease), color .3s; }
+/* al pasar el mouse por la lista, las otras filas se apagan */
+.idx:hover .idx-title { color: rgba(242, 241, 236, .22); }
+.idx-row:hover .idx-title, .idx-row.open .idx-title { color: var(--ink); transform: translateX(clamp(8px, 2vw, 28px)); }
+.idx-row:hover .num, .idx-row.open .num { color: var(--lima); }
+.idx-row.open .idx-plus { transform: rotate(45deg); color: var(--lima); }
+/* truco para animar altura: grid-template-rows de 0fr a 1fr */
+.idx-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
+.idx-row.open .idx-body { grid-template-rows: 1fr; }
+.idx-body > div { overflow: hidden; }
+.idx-inner { display: grid; grid-template-columns: clamp(48px, 8vw, 110px) 1fr; padding-bottom: 32px; }
+.idx-inner p { grid-column: 2; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 46ch; line-height: 1.5; }
+.idx-tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.idx-tags span { font: 12px var(--mono); padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); }
+
+/* vista previa flotante */
+.pv {
+  position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none;
+  width: 300px; height: 200px; border-radius: 16px; overflow: hidden;
+  background: var(--sup); border: 1px solid rgba(198, 244, 50, .3);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  opacity: 0; transition: opacity .3s;
+}
+.pv.show { opacity: 1; }
+.pv-track { height: 100%; transition: transform .55s var(--ease); }
+.pv-pane { height: 100%; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.pv-pane--web { background: var(--lima); color: var(--bg); }
+.pv-pane--web strong { font-size: 1.4rem; letter-spacing: -.03em; line-height: 1; }
+.pv-pane--web .sk { background: rgba(14, 15, 19, .18); }
+.pv-pane--web .b { align-self: flex-start; margin-top: auto; background: var(--bg); color: var(--lima); font: 11px var(--mono); padding: 7px 11px; border-radius: 7px; }
+.pv-pane--ges .r { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--muted); padding: 7px 0; border-bottom: 1px solid var(--line); }
+.pv-pane--ges .r em { font-style: normal; color: var(--lima); }
+.pv-pane--auto { justify-content: center; font: 12px var(--mono); color: var(--muted); }
+.pv-pane--auto div::before { content: '→ '; color: var(--lima); }
+.pv-pane--auto div:last-child { color: var(--ink); }
+@media (hover: none), (pointer: coarse) { .pv { display: none; } }
+
+/* =========================================================
+   C · CARTAS APILADAS
+   Cada servicio es una carta sticky que tapa a la anterior.
+   ========================================================= */
+.stack { margin-top: 56px; }
+.sc {
+  position: sticky; top: calc(84px + var(--i) * 26px);
+  min-height: min(540px, 74vh); margin-bottom: 32px; border-radius: 28px;
+  padding: clamp(26px, 4.4vw, 60px);
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center;
+  background: var(--sup); border: 1px solid var(--line);
+  transform-origin: 50% 0; box-shadow: 0 -24px 60px rgba(0, 0, 0, .45);
+  will-change: transform;
+}
+.sc:nth-child(2) { background: var(--sup2); }
+.sc:nth-child(3) { background: var(--lima); color: var(--bg); border: 0; }
+.sc h3 { font-size: clamp(2rem, 4.4vw, 3.6rem); letter-spacing: -.04em; line-height: .98; font-weight: 600; margin: 14px 0 16px; }
+.sc p { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.5; max-width: 40ch; }
+.sc:nth-child(3) p, .sc:nth-child(3) .num { color: rgba(14, 15, 19, .7); }
+.sc ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; }
+.sc li { font-size: 15px; }
+.sc li::before { content: ': '; font-family: var(--mono); color: var(--lima); }
+.sc:nth-child(3) li::before { color: var(--bg); }
+.sc-vis { height: 100%; min-height: 260px; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); position: relative; overflow: hidden; }
+/* visual 1: celular */
+.phone { position: absolute; left: 50%; top: 14%; width: 46%; max-width: 200px; aspect-ratio: 9/18; transform: translateX(-50%); border: 1px solid #3A3E48; border-radius: 26px; padding: 18px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--sup); }
+.phone strong { font-size: 1.05rem; letter-spacing: -.02em; line-height: 1.05; }
+.phone .b { margin-top: 6px; height: 26px; border-radius: 7px; background: var(--lima); }
+/* visual 2: semana con turnos */
+.week { position: absolute; inset: 20px; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; gap: 6px; }
+.week span { border-radius: 6px; background: #1F2229; }
+.week span.f { background: rgba(198, 244, 50, .16); border: 1px solid rgba(198, 244, 50, .4); }
+.week span.h { font: 10px var(--mono); color: var(--muted); background: none; display: grid; place-items: center; }
+/* visual 3: checklist sobre lima */
+.sc:nth-child(3) .sc-vis { background: var(--bg); color: var(--ink); padding: 26px; display: flex; flex-direction: column; justify-content: center; gap: 14px; font: 13px var(--mono); }
+.chk { display: flex; gap: 12px; align-items: center; }
+.chk i { width: 20px; height: 20px; border-radius: 6px; background: var(--lima); color: var(--bg); display: grid; place-items: center; font-style: normal; font-size: 12px; }
+.chk small { margin-left: auto; color: var(--muted); }
+@media (max-width: 860px) {
+  .sc { grid-template-columns: 1fr; min-height: auto; top: calc(64px + var(--i) * 16px); }
+  .sc-vis { min-height: 220px; }
+}
+
+/* --- animaciones compartidas --- */
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes rowIn { from { opacity: 0; transform: translateY(100%); } }
+@keyframes pop { 40% { transform: scale(1.15); } }
+
+/* respetamos a quien pide menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+.foot { padding: 60px 0 100px; color: var(--muted); font: 13px var(--mono); }
+</style>
+</head>
+<body>
+
+<nav class="pnav"><div class="wrap">
+  <b>:prototipos_</b>
+  <a href="#a">A · Bento vivo</a>
+  <a href="#b">B · Índice</a>
+  <a href="#c">C · Cartas apiladas</a>
+</div></nav>
+
+<!-- ======================= A ======================= -->
+<section class="op" id="a"><div class="wrap">
+  <div class="tag"><i>A</i> · Bento vivo</div>
+  <p class="why">Cada tarjeta muestra el servicio funcionando: el sitio se arma, los turnos se confirman, el pedido viaja. La luz sigue al mouse.</p>
+
+  <h2>Lo que hacemos<span class="lima">:</span></h2>
+  <p class="sub">Tres servicios, todos a medida de cómo trabajás hoy.</p>
+
+  <div class="bento">
+    <article class="card card--web">
+      <span class="num">:01</span>
+      <h3>Webs y landings</h3>
+      <p>Tu sitio con tus textos y tus fotos, rápido en el celular y fácil de encontrar en Google.</p>
+      <div class="mb" data-web>
+        <div class="mb-bar"><i></i><i></i><i></i><span>panaderialaesquina.com.ar</span></div>
+        <div class="mb-body">
+          <div class="mb-title" data-type="Pan casero, todos los días"></div>
+          <div class="sk rv" style="--d:1; width: 82%"></div>
+          <div class="sk rv" style="--d:2; width: 64%"></div>
+          <div class="mb-btn rv" style="--d:3">Pedí online →</div>
+          <div class="mb-grid"><div class="rv" style="--d:4"></div><div class="rv" style="--d:5"></div><div class="rv" style="--d:6"></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card card--ges">
+      <span class="num">:02</span>
+      <h3>Sistemas de gestión</h3>
+      <p>Turnos, stock o clientes en un sistema armado alrededor de tu forma de trabajar.</p>
+      <div class="ges">
+        <div class="ges-head"><span>turnos · hoy</span><span>confirmados <b data-count>0/0</b></span></div>
+        <ul class="ges-list" data-ges>
+          <li><time>09:00</time>Lucía G.<span class="chip ok">confirmado</span></li>
+          <li><time>09:45</time>Martín R.<span class="chip">pendiente</span></li>
+          <li><time>10:30</time>Sofía P.<span class="chip">pendiente</span></li>
+          <li><time>11:15</time>Diego A.<span class="chip ok">confirmado</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="card card--auto">
+      <span class="num">:03</span>
+      <h3>Automatizaciones</h3>
+      <p>Lo que hoy copiás a mano de una planilla a otra, que pase solo.</p>
+      <div class="flow" data-flow>
+        <div class="flow-track"><div class="flow-fill"></div><div class="flow-dot"></div></div>
+        <div class="node"><span>01</span><small>pedido</small></div>
+        <div class="node"><span>02</span><small>planilla</small></div>
+        <div class="node"><span>03</span><small>stock</small></div>
+        <div class="node"><span>04</span><small>mail</small></div>
+      </div>
+      <div class="log" data-log><b>12:04</b> · esperando pedido…</div>
+    </article>
+
+    <a class="card card--cta" href="#a">
+      <strong>¿No sabés cuál necesitás? Contanos qué te pasa.</strong>
+      <span class="arrow">→</span>
+    </a>
+  </div>
+</div></section>
+
+<!-- ======================= B ======================= -->
+<section class="op" id="b"><div class="wrap">
+  <div class="tag"><i>B</i> · Índice editorial</div>
+  <p class="why">Tipografía enorme, mucho aire y un solo acento. Al pasar el mouse, las otras filas se apagan y una vista previa sigue al cursor. En el celular se abre tocando.</p>
+
+  <h2>Lo que hacemos<span class="lima">:</span></h2>
+
+  <div class="idx" data-idx>
+    <div class="idx-row">
+      <button class="idx-head" type="button" aria-expanded="false"><span class="num">:01</span><span class="idx-title">Webs y landings</span><span class="idx-plus">+</span></button>
+      <div class="idx-body"><div><div class="idx-inner">
+        <p>Tu sitio con tus textos y tus fotos, rápido en el celular y fácil de encontrar en Google.</p>
+        <div class="idx-tags"><span>landing</span><span>sitio institucional</span><span>catálogo</span><span>SEO</span></div>
+      </div></div></div>
+    </div>
+    <div class="idx-row">
+      <button class="idx-head" type="button" aria-expanded="false"><span class="num">:02</span><span class="idx-title">Sistemas de gestión</span><span class="idx-plus">+</span></button>
+      <div class="idx-body"><div><div class="idx-inner">
+        <p>Turnos, stock, ventas o clientes en un sistema armado alrededor de tu forma de trabajar.</p>
+        <div class="idx-tags"><span>turnos</span><span>stock</span><span>ventas</span><span>clientes</span></div>
+      </div></div></div>
+    </div>
+    <div class="idx-row">
+      <button class="idx-head" type="button" aria-expanded="false"><span class="num">:03</span><span class="idx-title">Automatizaciones</span><span class="idx-plus">+</span></button>
+      <div class="idx-body"><div><div class="idx-inner">
+        <p>Lo que hoy copiás a mano de una planilla a otra, que pase solo y sin errores de tipeo.</p>
+        <div class="idx-tags"><span>planillas</span><span>mails automáticos</span><span>WhatsApp</span><span>reportes</span></div>
+      </div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- vista previa flotante de la opción B -->
+<div class="pv" data-pv aria-hidden="true">
+  <div class="pv-track">
+    <div class="pv-pane pv-pane--web"><strong>Pan casero,<br>todos los días</strong><div class="sk" style="width:80%"></div><div class="sk" style="width:60%"></div><span class="b">Pedí online →</span></div>
+    <div class="pv-pane pv-pane--ges"><div class="r"><span>09:00 Lucía</span><em>confirmado</em></div><div class="r"><span>09:45 Martín</span><em>confirmado</em></div><div class="r"><span>10:30 Sofía</span><span>pendiente</span></div><div class="r"><span>11:15 Diego</span><em>confirmado</em></div></div>
+    <div class="pv-pane pv-pane--auto"><div>llega un pedido</div><div>se carga en la planilla</div><div>se descuenta el stock</div><div>se avisa al cliente ✓</div></div>
+  </div>
+</div>
+
+<!-- ======================= C ======================= -->
+<section class="op" id="c"><div class="wrap">
+  <div class="tag"><i>C</i> · Cartas apiladas</div>
+  <p class="why">Cada servicio es una carta grande que, al scrollear, tapa a la anterior. La anterior se achica y se oscurece. La última es lima: el único momento de color fuerte.</p>
+
+  <h2>Lo que hacemos<span class="lima">:</span></h2>
+
+  <div class="stack" data-stack>
+    <article class="sc" style="--i:0">
+      <div>
+        <span class="num">:01</span>
+        <h3>Webs y landings</h3>
+        <p>Tu sitio con tus textos y tus fotos, rápido en el celular y fácil de encontrar en Google.</p>
+        <ul><li>Diseño propio, no plantillas</li><li>Pensada primero para el celular</li><li>Lista para aparecer en Google</li></ul>
+      </div>
+      <div class="sc-vis"><div class="phone"><strong>Pan casero, todos los días</strong><div class="sk" style="width:90%"></div><div class="sk" style="width:70%"></div><div class="b"></div><div class="sk" style="margin-top:auto;height:60px;border-radius:8px"></div></div></div>
+    </article>
+    <article class="sc" style="--i:1">
+      <div>
+        <span class="num">:02</span>
+        <h3>Sistemas de gestión</h3>
+        <p>Turnos, stock, ventas o clientes en un sistema armado alrededor de tu forma de trabajar.</p>
+        <ul><li>Lo usás desde la compu o el celu</li><li>Hecho para tu rubro, no genérico</li><li>Te enseñamos a usarlo</li></ul>
+      </div>
+      <div class="sc-vis"><div class="week" data-week></div></div>
+    </article>
+    <article class="sc" style="--i:2">
+      <div>
+        <span class="num">:03</span>
+        <h3>Automatizaciones</h3>
+        <p>Lo que hoy copiás a mano de una planilla a otra, que pase solo y sin errores de tipeo.</p>
+        <ul><li>Conectamos lo que ya usás</li><li>Avisos automáticos a tus clientes</li><li>Menos horas cargando datos</li></ul>
+      </div>
+      <div class="sc-vis">
+        <div class="chk"><i>✓</i>pedido recibido<small>12:04</small></div>
+        <div class="chk"><i>✓</i>cargado en la planilla<small>12:04</small></div>
+        <div class="chk"><i>✓</i>stock actualizado<small>12:04</small></div>
+        <div class="chk"><i>✓</i>mail al cliente<small>12:05</small></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<div class="wrap foot">:prototipo_ · para visualizar, no es código final</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Arranca una función solo cuando el elemento entra en pantalla (una vez)
+function whenVisible(el, fn) {
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); fn(); } }, { threshold: .3 });
+  io.observe(el);
+}
+
+/* ---------- A: luz que sigue al mouse ---------- */
+document.querySelectorAll('.card').forEach((card) => {
+  card.addEventListener('pointermove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--x', `${e.clientX - r.left}px`);
+    card.style.setProperty('--y', `${e.clientY - r.top}px`);
+  });
+});
+
+/* ---------- A: el mini sitio se arma solo ---------- */
+const web = document.querySelector('[data-web]');
+const title = web.querySelector('[data-type]');
+const fullTitle = title.dataset.type;
+if (reduce) { title.textContent = fullTitle; web.classList.add('built'); }
+else whenVisible(web, async () => {
+  while (true) {
+    web.classList.remove('built');
+    title.textContent = '';
+    await wait(700);
+    for (const ch of fullTitle) { title.textContent += ch; await wait(55); }
+    web.classList.add('built');
+    await wait(5200);
+  }
+});
+
+/* ---------- A: turnos que se confirman ---------- */
+const ges = document.querySelector('[data-ges]');
+const count = document.querySelector('[data-count]');
+const nombres = ['Ana L.', 'Pablo M.', 'Carla T.', 'Juan B.', 'Vale S.', 'Nico F.'];
+let hora = 12 * 60, n = 0;
+const updateCount = () => {
+  const chips = ges.querySelectorAll('.chip');
+  count.textContent = `${ges.querySelectorAll('.chip.ok').length}/${chips.length}`;
+};
+updateCount();
+if (!reduce) whenVisible(ges, () => setInterval(() => {
+  const pend = ges.querySelector('.chip:not(.ok)');
+  if (pend && Math.random() > .3) {
+    // confirmar un turno pendiente
+    pend.classList.add('ok', 'flash');
+    pend.textContent = 'confirmado';
+    setTimeout(() => pend.classList.remove('flash'), 500);
+  } else {
+    // entra un turno nuevo abajo y se va el primero (la lista "avanza" en el día)
+    const li = document.createElement('li');
+    const hh = String(Math.floor(hora / 60)).padStart(2, '0'), mm = String(hora % 60).padStart(2, '0');
+    li.innerHTML = `<time>${hh}:${mm}</time>${nombres[n++ % nombres.length]}<span class="chip">pendiente</span>`;
+    li.className = 'enter';
+    ges.firstElementChild.remove();
+    ges.append(li);
+    hora = hora >= 19 * 60 ? 9 * 60 : hora + 45;
+  }
+  updateCount();
+}, 1700));
+
+/* ---------- A: el pedido viaja por el flujo ---------- */
+const flow = document.querySelector('[data-flow]');
+const nodes = [...flow.querySelectorAll('.node')];
+const log = document.querySelector('[data-log]');
+const pasos = ['llegó el pedido #128', 'cargado en la planilla de ventas', 'stock: −2 medialunas', 'mail enviado a ana@…'];
+const setStep = (s) => {
+  flow.style.setProperty('--p', s / (nodes.length - 1));
+  nodes.forEach((nd, i) => nd.classList.toggle('on', i <= s));
+  log.innerHTML = `<b>12:0${4 + Math.floor(s / 3)}</b> · ${pasos[s]}`;
+};
+if (reduce) setStep(3);
+else whenVisible(flow, async () => {
+  while (true) {
+    for (let s = 0; s < nodes.length; s++) { setStep(s); await wait(1000); }
+    await wait(1400);
+    // volver al inicio sin animar el regreso
+    flow.classList.add('no-anim'); setStep(0); flow.offsetWidth; flow.classList.remove('no-anim');
+    nodes.forEach((nd, i) => nd.classList.toggle('on', i === 0));
+    await wait(600);
+  }
+});
+
+/* ---------- B: abrir filas al tocar ---------- */
+const idx = document.querySelector('[data-idx]');
+idx.querySelectorAll('.idx-row').forEach((row) => {
+  const btn = row.querySelector('.idx-head');
+  btn.addEventListener('click', () => {
+    const open = !row.classList.contains('open');
+    idx.querySelectorAll('.idx-row').forEach((r) => { r.classList.remove('open'); r.querySelector('.idx-head').setAttribute('aria-expanded', 'false'); });
+    row.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  });
+});
+
+/* ---------- B: vista previa que sigue al cursor (con inercia) ---------- */
+const pv = document.querySelector('[data-pv]');
+const pvTrack = pv.querySelector('.pv-track');
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let mx = 0, my = 0, x = 0, y = 0, raf = 0;
+  const loop = () => {
+    // "lerp": cada cuadro recorre 15% de la distancia que falta, por eso se siente suave
+    const k = reduce ? 1 : .15;
+    const dx = mx - x;
+    x += dx * k; y += (my - y) * k;
+    const rot = Math.max(-10, Math.min(10, dx * .06));
+    pv.style.transform = `translate(${x + 24}px, ${y - 100}px) rotate(${rot}deg)`;
+    raf = requestAnimationFrame(loop);
+  };
+  idx.addEventListener('pointerenter', (e) => { x = mx = e.clientX; y = my = e.clientY; pv.classList.add('show'); raf = requestAnimationFrame(loop); });
+  idx.addEventListener('pointerleave', () => { pv.classList.remove('show'); cancelAnimationFrame(raf); });
+  idx.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; });
+  idx.querySelectorAll('.idx-row').forEach((row, i) => {
+    row.addEventListener('pointerenter', () => { pvTrack.style.transform = `translateY(${-i * 100}%)`; });
+  });
+}
+
+/* ---------- C: semana de turnos ---------- */
+const week = document.querySelector('[data-week]');
+['lun', 'mar', 'mié', 'jue', 'vie'].forEach((d) => week.insertAdjacentHTML('beforeend', `<span class="h">${d}</span>`));
+const llenos = [1, 3, 5, 6, 8, 9, 12, 14, 16, 17, 21, 22, 24, 26];
+for (let i = 0; i < 30; i++) week.insertAdjacentHTML('beforeend', `<span class="${llenos.includes(i) ? 'f' : ''}"></span>`);
+
+/* ---------- C: la carta de atrás se achica y oscurece ---------- */
+const cards = [...document.querySelectorAll('.sc')];
+let ticking = false;
+const stackUpdate = () => {
+  ticking = false;
+  cards.forEach((c, i) => {
+    const next = cards[i + 1];
+    if (!next) return;
+    const r = c.getBoundingClientRect(), nr = next.getBoundingClientRect();
+    // p va de 0 (la siguiente todavía no llegó) a 1 (la tapó entera)
+    const p = Math.max(0, Math.min(1, (r.bottom - nr.top) / r.height));
+    c.style.transform = `scale(${1 - p * .07})`;
+    c.style.filter = `brightness(${1 - p * .45})`;
+  });
+};
+if (!reduce) {
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(stackUpdate); } }, { passive: true });
+  stackUpdate();
+}
+</script>
+</body>
+</html>

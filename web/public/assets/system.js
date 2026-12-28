@@ -294,7 +294,13 @@ function forms() {
       const wait = setTimeout(() => say(form.dataset.sending || 'Sending'), 300);
       if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
       try {
-        const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        // Netlify Forms wants the fields URL-encoded (not JSON); a form with a file has to go as multipart,
+        // and then the browser sets the Content-Type itself (with the boundary)
+        const data = new FormData(form);
+        const hasFile = !!form.querySelector('input[type="file"]');
+        const res = await fetch(endpoint, hasFile
+          ? { method: 'POST', body: data }
+          : { method: 'POST', body: new URLSearchParams(data).toString(), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
         if (!res.ok) throw new Error(String(res.status));
         clearTimeout(wait); form.reset(); say(form.dataset.sent || 'Sent.');
       } catch {
